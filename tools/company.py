@@ -3,6 +3,7 @@ import argparse
 import json
 import re
 import shutil
+from tempfile import TemporaryDirectory
 import tomllib
 from pathlib import Path
 from uuid import UUID, uuid4
@@ -80,9 +81,12 @@ def refresh(root, block, verify):
         path.write_text(result, encoding="utf-8")
 
 
-def check(root, verify=False):
-    for file in root.rglob("*.toml"):
-        read(file)
+def check(root, verify=False, library=None):
+    root = root.resolve()
+    library = (library or root).resolve()
+    for folder in ("Config", "Company", "Agents", "Projects", "Templates"):
+        for file in (root / folder).rglob("*.toml"):
+            read(file)
     staff = read(root / "Company/Registry.toml")["employees"]
     cfg = read(root / "Config/Company.toml")
     catalog = read(root / "Config/Models.toml")
@@ -91,6 +95,18 @@ def check(root, verify=False):
         require(entry["provider"] in catalog["providers"], "Missing provider")
     require(cfg["defaults"]["default_model"] in models, "Invalid default")
     require(set(cfg["policy"]["private_models"]) <= models.keys(), "Invalid private alias")
+    company = cfg["company"]
+    # Existing workspaces predate the flag. Never treat them as new templates.
+    ready = company.get("initialized", True)
+    require(isinstance(ready, bool), "Expected a boolean initialized flag")
+    if not ready:
+        require(not staff and all(company[k] == "" for k in ("name", "id", "default_agent")),
+                "Incomplete setup. Recover existing records before continuing.")
+        for folder in ("Agents", "Projects"):
+            require(not any(p.name != ".gitkeep" for p in (root / folder).iterdir()),
+                    "Uninitialized workspace contains operational records")
+        return 0
+    require(company["name"].strip() and company["id"].strip(), "Missing company identity")
     active = {k for k, v in staff.items() if v["status"] == "active"}
     require(cfg["company"]["default_agent"] in active, "Inactive coordinator")
     ids, paths = set(), set()
@@ -111,8 +127,8 @@ def check(root, verify=False):
             aliases.append(role["routing"]["private_only"])
         require(set(aliases) <= models.keys(), "Invalid model alias")
         for skill in role["skills"]["enabled"]:
-            path = (root / "Skills" / skill / "SKILL.md").resolve()
-            require(path.is_relative_to(root.resolve() / "Skills") and path.is_file(), skill)
+            path = (library / "Skills" / skill / "SKILL.md").resolve()
+            require(path.is_relative_to(library / "Skills") and path.is_file(), skill)
         seen = {key}
         parent = row["reports_to"]
         while parent != "FOUNDER":
@@ -126,57 +142,134 @@ def check(root, verify=False):
     return len(active)
 
 
-def start(root, name):
+EXAMPLES = ("Solo-Company", "Small-Startup", "Software-Studio")
+
+
+def initialize(root, name, mission, agent="Coordinator", role="Chief of Staff"):
+    """Build and validate the first employee before committing the ready flag."""
+    root = root.resolve()
+    fields = [value.strip() for value in (name, mission, agent, role)]
+    require(all(v and v.isprintable() for v in fields), "Use nonempty single-line values")
+    name, mission, agent, role = fields
+    settings = root / "Config/Company.toml"
+    require(read(settings)["company"].get("initialized") is False,
+            "Company already initialized or missing explicit setup flag")
+    for folder in ("Agents", "Projects", "Company", "Config", "Shared"):
+        require(not (root / folder).is_symlink(), "Refusing linked workspace folder")
+    check(root, verify=True)
+    original = settings.read_text(encoding="utf-8")
+    registry = root / "Company/Registry.toml"
+    require(registry.read_text().strip() == "[employees]", "Review the existing registry")
+    require(not settings.is_symlink() and not registry.is_symlink(), "Refusing linked settings")
+    staff_id, company_id = str(uuid4()), str(uuid4())
+    quote = lambda value: json.dumps(value, ensure_ascii=False)
+    folder = "Agents/EMP-0001"
+    files = {
+        "Company/Profile.md": f"# {name}\n\n{mission}",
+        "Company/History.md": f"# History\n\nFounder established {name} and appointed EMP-0001 as {role}.",
+        "Company/Decisions.md": "# Decisions\n\nRecord the decision maker, scope and evidence.",
+        "Company/Roadmap.md": "# Roadmap\n\nDefine the first milestone and its acceptance test.",
+        "Shared/MEMORY.md": "# Company memory",
+        "Shared/Tasks.md": "# Cross-project dependencies",
+        f"{folder}/Profile.md": f"# {agent} · EMP-0001\n\n{role} at {name}. Work toward this mission.\n\n{mission}",
+        f"{folder}/Instructions.md": f"# {role}\n\nPlan work with the founder. Follow Company/Policies.md. Record evidence and surface decisions for review. Delegate only to active employees.",
+        f"{folder}/MEMORY.md": "# Personal memory\n\nRecord verified lessons with their task IDs.",
+        f"{folder}/Config.toml": '''employee_id = "EMP-0001"
+[model]
+default = "general"
+[skills]
+enabled = ["Management/Project-Planning", "Management/Report-Writing", "Management/Task-Delegation"]
+[fallback]
+enabled = false
+models = []''',
+        "Company/Registry.toml": f'''[employees."EMP-0001"]
+uuid = "{staff_id}"
+name = {quote(agent)}
+role = {quote(role)}
+path = "{folder}"
+reports_to = "FOUNDER"
+status = "active"''',
+    }
+    # Keep founder preferences and any additional TOML tables intact.
+    options = {"initialized": "true", "id": quote(company_id), "name": quote(name),
+               "default_agent": '"EMP-0001"'}
+    lines = original.splitlines()
+    section = ""
+    for i, line in enumerate(lines):
+        if line.strip().startswith("["):
+            section = line.split("#", 1)[0].strip()
+        key = line.partition("=")[0].strip()
+        if section == "[company]" and key in options:
+            lines[i] = f"{key} = {options.pop(key)}"
+    require(not options, "Restore the four standard [company] fields")
+    files["Config/Company.toml"] = "\n".join(lines)
+    with TemporaryDirectory(dir=root) as tmp:
+        stage = Path(tmp)
+        for path, data in files.items():
+            dest = stage / path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(data + "\n", encoding="utf-8")
+        shutil.copyfile(root / "Config/Models.toml", stage / "Config/Models.toml")
+        check(stage, library=root)
+        final = ["Company/Registry.toml", "Config/Company.toml"]
+        additions = ["Company/Structure.md"] + [path for path in files if path not in final]
+        for path in additions:
+            require(not (root / path).exists() and not (root / path).is_symlink(),
+                    f"Existing file would be lost: {path}")
+        require(settings.read_text(encoding="utf-8") == original, "Settings changed")
+        # A concurrent initializer cannot claim the same employee folder.
+        (root / folder).mkdir()
+        for path in additions + final:
+            (stage / path).replace(root / path)
+    return check(root)
+
+
+def start(root, name, mission="Define the first objective with the founder."):
+    """Keep the original separate-directory command for pristine templates."""
     root = root.resolve()
     require(not root.is_relative_to(ROOT) and name.strip(), "Use a new sibling folder and name")
+    require(check(ROOT, verify=True) == 0, "Start from a pristine template")
     root.mkdir(exist_ok=False)
-    for folder in ("Templates", "Skills", "Adapters"):
+    for folder in ("Templates", "Skills", "Adapters", "Docs", "Shared/Knowledge"):
         shutil.copytree(ROOT / folder, root / folder)
     for file in ("AGENTS.md", ".gitignore", ".env.example", "SECURITY.md",
-                 "Company/Policies.md", "Company/Model-Policy.md", "Config/Models.toml",
-                 "Shared/Knowledge/Company-Standards.md", "Shared/Knowledge/Index.md",
-                 "tools/company.py", "Docs/Configuration.md", "Docs/Security.md",
-                 "Docs/Organization.md", "Docs/Agents.md", "Docs/Memory.md",
-                 "Docs/Model-Routing.md", "Docs/Skills.md", "Docs/Teams.md"):
+                 "Company/Policies.md", "Company/Model-Policy.md", "Company/Registry.toml",
+                 "Config/Company.toml", "Config/Models.toml", "tools/company.py"):
         (root / file).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / file, root / file)
-    for directory in ("Projects", "Archive", "Reports/Technical", "Reports/Reviews", "Reports/Management"):
+    for directory in ("Agents", "Projects", "Archive", "Reports/Technical", "Reports/Reviews", "Reports/Management"):
         (root / directory).mkdir(parents=True)
         (root / directory / ".gitkeep").touch()
-
-    def write(file, value):
-        (root / file).write_text(value + "\n", encoding="utf-8")
-
-    role = "Agents/Chief-of-Staff"
-    shutil.copytree(root / "Templates/Agent", root / role)
-    write(role + "/Config.toml", (root / role / "Config.toml").read_text().replace(
-        "EMP-REPLACE", "EMP-0001").replace("enabled = []",
-        'enabled = ["Management/Project-Planning", "Management/Report-Writing"]'))
-    write(role + "/Profile.md", "# Coordinator · EMP-0001\n\nPlan work and explain uncertainties.")
-    write(role + "/Instructions.md", "# Duties\n\nTrack tasks and return evidence to the founder. Follow Company/Policies.md.")
-    write("Company/Registry.toml", f'''[employees."EMP-0001"]
-uuid = "{uuid4()}"
-name = "Coordinator"
-role = "Chief of Staff"
-path = "{role}"
-reports_to = "FOUNDER"
-status = "active"''')
-    settings = (ROOT / "Config/Company.toml").read_text().split("[policy]", 1)[1]
-    write("Config/Company.toml", f'[company]\nid = "{uuid4()}"\nname = {json.dumps(name, ensure_ascii=False)}\ndefault_agent = "EMP-0001"\n\n[policy]' + settings)
-    write("Company/Profile.md", "# " + name + "\n\nDefine your mission, customers and operating limits.")
-    for record in ("Company/History", "Company/Roadmap", "Company/Decisions", "Shared/MEMORY", "Shared/Tasks"):
-        write(record + ".md", "# " + Path(record).name)
-    write("README.md", "# " + name + "\n\nSee [reporting lines](Company/Structure.md). Run `python3 tools/company.py check` after registry changes. Review Company/Policies.md. Copy Templates/Project/Basic to Projects/First. Replace TASK-ID, PROJECT-NAME and OWNER-ID. Fill in the brief, set status to Assigned and ask EMP-0001 to follow AGENTS.md.")
-    return check(root)
+    (root / "README.md").write_text(f"# {name}\n\n[Reporting lines](Company/Structure.md) · [First task](Docs/Getting-Started.md)\n")
+    return initialize(root, name, mission)
 
 
 if __name__ == "__main__":
     commands = argparse.ArgumentParser()
     actions = commands.add_subparsers(dest="action", required=True)
-    actions.add_parser("check").add_argument("--verify", action="store_true", help="Fail on stale charts without writing")
-    setup = actions.add_parser("start")
+    validate = actions.add_parser("check")
+    validate.add_argument("--verify", action="store_true", help="Reject stale charts without writing")
+    validate.add_argument("--example", choices=EXAMPLES)
+    init = actions.add_parser("init", help="Initialize this workspace once")
+    init.add_argument("name")
+    init.add_argument("--mission", required=True)
+    init.add_argument("--agent", default="Coordinator")
+    init.add_argument("--role", default="Chief of Staff")
+    setup = actions.add_parser("start", help="Create a separate one-person company")
     setup.add_argument("destination", type=Path)
     setup.add_argument("name")
     args = commands.parse_args()
-    count = check(ROOT, args.verify) if args.action == "check" else start(args.destination, args.name)
-    print("Validated active employees:", count)
+    try:
+        if args.action == "check":
+            target = ROOT / "Examples" / args.example if args.example else ROOT
+            count = check(target, args.verify, ROOT)
+        elif args.action == "init":
+            count = initialize(ROOT, args.name, args.mission, args.agent, args.role)
+        else:
+            count = start(args.destination, args.name)
+    except (ValueError, KeyError, OSError) as exc:
+        commands.error(str(exc))
+    if count:
+        print("Validated active employees:", count)
+    else:
+        print("Uninitialized template. Ready for setup.")

@@ -1,0 +1,8 @@
+employee_id = "EMP-0001"
+[model]
+default = "general"
+[skills]
+enabled = ["Management/Task-Delegation", "Management/Project-Planning", "Management/Report-Writing"]
+[fallback]
+enabled = false
+models = []

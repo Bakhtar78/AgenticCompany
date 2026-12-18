@@ -1,53 +1,39 @@
 # Agentic Company
 
-Build an AI organization from files you own. Start with one assistant, teach it a reusable skill and create a team when the work needs separate owners. Employees keep their identity, history and responsibilities when you switch models.
+Create a company of AI assistants in a repository you own. Start with one person, give them a repeatable skill and add a team when the work needs separate owners. Identities, responsibilities and decisions stay in files when models change.
 
-[Start a company](Docs/Getting-Started.md) · [Explore the studio](Company/Structure.md) · [Try a handoff](Docs/Workflows.md) · [Choose a host](Docs/Adapters.md)
+**[Set up your company](Docs/Getting-Started.md)** · [Explore three companies](Examples/README.md) · [See the architecture](Docs/Architecture.md)
 
-## Two ways to begin
+## Start in your own repository
 
-**Explore the full example.** The root is Papertrail Studio, a fictional company with nine roles, eleven skills and two nested teams. Start with the [website](Projects/Website/README.md) and follow its design question into the [application](Projects/Application/README.md). Every sample decision and report is a rehearsal.
+Use **Use this template → Create a new repository**. Choose private visibility for real records. Open your copy in a file-aware assistant and say
 
-**Build your own.** From a clean copy run the following with Python 3.11 or later. This creates a separate folder with one coordinator, new identifiers, blank project records and a shared skill library. Choose any industry and reporting structure.
+> Read AGENTS.md. I want to start a company. Help me define the mission and the first employee.
+
+Or initialize the same working directory with Python 3.11+ and the standard library.
 
 ```sh
-python3 tools/company.py start ../MyCompany "My Company"
-cd ../MyCompany
-python3 tools/company.py check
+python3 tools/company.py init "Map Desk" --mission "Edit neighborhood walking guides" --agent Rowan --role "Managing Editor"
+python3 tools/company.py check --verify
 ```
 
-The generated folder has no Git remote. Keep real company records in a private workspace.
+The first run assigns fresh identities, writes the founder-approved mission and creates one active role. A later session resumes the registered company. The template ships with no active employees or projects. Examples live outside your operational records.
 
-## Who reports to whom?
+## Learn by following a decision
 
-<!-- company-chart:start -->
-```mermaid
-flowchart TD
-  FOUNDER["Founder"]
-  FOUNDER --> EMP-0001["EMP-0001 · Orion · Chief of Staff"]
-  EMP-0001 --> EMP-0002["EMP-0002 · Atlas · CTO"]
-  EMP-0001 --> EMP-0003["EMP-0003 · Forge · Software Engineer"]
-  EMP-0001 --> EMP-0004["EMP-0004 · Muse · Creative Director"]
-  EMP-0003 --> EMP-0005["EMP-0005 · Nexus · Backend Developer"]
-  EMP-0003 --> EMP-0006["EMP-0006 · Pixel · Frontend Developer"]
-  EMP-0003 --> EMP-0007["EMP-0007 · Nova · Mobile Developer"]
-  EMP-0007 --> EMP-0008["EMP-0008 · Swift · iOS Developer"]
-  EMP-0007 --> EMP-0009["EMP-0009 · Droid · Android Developer"]
-```
-<!-- company-chart:end -->
+| Company | People | Exercise | Evidence |
+| --- | ---: | --- | --- |
+| [Fieldnote Press](Examples/Solo-Company/README.md) | 1 | Pick a newsletter topic | Raw clicks, delivery counts and a draft |
+| [Batch & Bloom](Examples/Small-Startup/README.md) | 4 | Allocate 36 boxes to 39 requests | Allocation table, two messages and independent review |
+| [Papertrail Studio](Examples/Software-Studio/README.md) | 9 | Decide when an offline note is safe to call saved | Website copy, retry contract and mobile test matrix |
 
-## Where work lives
+All three are fictional training cases. Their names, assignments and outcomes have no authority over your company.
 
-| Question | Open |
-| --- | --- |
-| Who can make this decision? | [Policies](Company/Policies.md) and [registry](Company/Registry.toml) |
-| How do I add an employee or team? | [Organization](Docs/Organization.md), [agent files](Docs/Agents.md), [teams](Docs/Teams.md) |
-| How does a new chat resume work? | [Session instructions](AGENTS.md) and [memory](Docs/Memory.md) |
-| Can I use another model or host? | [Routing](Docs/Model-Routing.md) and [migration](Docs/Migration.md) |
-| How do I protect project data? | [Security](Docs/Security.md) and [configuration](Docs/Configuration.md) |
+## Operate and grow
 
-## What runs today
+- **Company, Config and Agents** hold [authority](Company/Policies.md), [identity](Docs/Agents.md), [model choices](Docs/Configuration.md) and reporting lines.
+- **Shared and Projects** retain [knowledge](Docs/Memory.md), [tasks and handoffs](Docs/Workflows.md).
+- **Templates and Skills** supply procedures for [new roles](Docs/Organization.md), [teams](Docs/Teams.md) and [skills](Docs/Skills.md).
+- **Adapters and tools** describe [host integration](Docs/Adapters.md) and provide optional offline checks.
 
-A file-aware assistant or human performs the work. Markdown and TOML capture decisions, permissions and model preferences. Python is optional for validation and setup. No background service, automatic delegation, provider calls or synchronization is included.
-
-After editing the registry, run `python3 tools/company.py check` to validate it and refresh the reporting chart. Use `python3 tools/company.py check --verify` for a read-only check. Run `python3 tools/test_studio.py` in the original example. The test script uses disposable fixtures. See the [architecture](Docs/Architecture.md), [FAQ](Docs/FAQ.md) and [contribution guide](CONTRIBUTING.md).
+Run `python3 tools/company.py check` after registry changes to refresh the chart. The assistant or human performs the work. Scheduling, live model calls and enforcement of access rules belong to the host. See [security](SECURITY.md), [migration](Docs/Migration.md) and [contributing](CONTRIBUTING.md).

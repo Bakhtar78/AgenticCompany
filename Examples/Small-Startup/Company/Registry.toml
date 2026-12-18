@@ -1,0 +1,31 @@
+[employees."EMP-0001"]
+uuid = "41a35d37-109d-48e8-8856-d35e683ae807"
+name = "Remy"
+role = "Operations Lead"
+path = "Agents/Operations"
+reports_to = "FOUNDER"
+status = "active"
+
+[employees."EMP-0002"]
+uuid = "c48d0f22-6331-465a-94bb-e11c086ba045"
+name = "Iris"
+role = "Demand Analyst"
+path = "Agents/Operations/Team/Demand"
+reports_to = "EMP-0001"
+status = "active"
+
+[employees."EMP-0003"]
+uuid = "03e76bfb-ad68-4935-89cd-169a9830e64e"
+name = "Luca"
+role = "Customer Experience Lead"
+path = "Agents/Operations/Team/Experience"
+reports_to = "EMP-0001"
+status = "active"
+
+[employees."EMP-0004"]
+uuid = "9683ab53-1f8c-44d1-929b-e0569d2bd057"
+name = "Eden"
+role = "Quality Reviewer"
+path = "Agents/Operations/Team/Review"
+reports_to = "EMP-0001"
+status = "active"

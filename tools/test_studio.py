@@ -1,5 +1,8 @@
 """Exercise synthetic records in temporary folders. No live model calls."""
 import shutil
+import csv
+import subprocess
+import sys
 from pathlib import Path
 from uuid import uuid4
 from tempfile import TemporaryDirectory
@@ -9,11 +12,77 @@ from company import ROOT, check, read, select, start
 test = TestCase()
 with TemporaryDirectory() as tmp:
     workspace = Path(tmp)
+    test.assertEqual(check(ROOT, verify=True), 0)
+    identities = set()
+    for example, expected in (("Solo-Company", 1), ("Small-Startup", 4), ("Software-Studio", 9)):
+        demo = ROOT / "Examples" / example
+        test.assertEqual(check(demo, verify=True, library=ROOT), expected)
+        for record in read(demo / "Company/Registry.toml")["employees"].values():
+            test.assertNotIn(record["uuid"], identities)
+            identities.add(record["uuid"])
+    cases = ROOT / "Examples"
+    with (cases / "Solo-Company/Projects/Friday-Issue/Inputs.csv").open() as data:
+        rows = list(csv.DictReader(data))
+        test.assertEqual(max(rows, key=lambda x: int(x["unique_clicks"]) / int(x["delivered"]))["topic"],
+                         "Illustrated books")
+        test.assertEqual(max(rows, key=lambda x: int(x["unique_clicks"]))["topic"], "Mystery")
+    with (cases / "Small-Startup/Projects/Saturday-Pickup/Inputs.csv").open() as data:
+        carry = 0
+        counts = []
+        for slot in csv.DictReader(data):
+            capacity = int(slot["base_capacity"]) + carry
+            demand = int(slot["requests"])
+            served = min(capacity, demand)
+            counts.append((served, demand - served))
+            carry = capacity - served
+        test.assertEqual(counts, [(10, 0), (14, 1), (12, 2)])
+    blank = workspace / "template"
+    for folder in ("Agents", "Company", "Config", "Projects", "Skills", "Examples", "Templates"):
+        shutil.copytree(ROOT / folder, blank / folder)
+    (blank / "Shared").mkdir()
+    (blank / "tools").mkdir()
+    shutil.copyfile(ROOT / "tools/company.py", blank / "tools/company.py")
+
+    def run(*args, ok=True):
+        result = subprocess.run([sys.executable, "-B", "tools/company.py", *args],
+                                cwd=blank, capture_output=True, text=True)
+        test.assertEqual(result.returncode == 0, ok, result.stderr)
+        return result.stdout
+
+    run("check", "--verify")
+    run("init", " ", "--mission", "Trial", ok=False)
+    conflict = blank / "Company/Profile.md"
+    conflict.write_text("Preserve")
+    run("init", "Trial", "--mission", "Pilot", ok=False)
+    test.assertEqual(conflict.read_text(), "Preserve")
+    conflict.unlink()
+    partial = blank / "Agents/Unfinished"
+    partial.mkdir()
+    run("init", "Trial", "--mission", "Pilot", ok=False)
+    partial.rmdir()
+    # A broken example must never prevent an independent workspace from starting.
+    (blank / "Examples/Solo-Company/Config/Company.toml").write_text("bad = ")
+    run("init", 'Atlas "North"', "--mission", "Prepare field guides", "--agent", "June", "--role", "Editor")
+    run("check", "--verify")
+    run("check", "--example", "Solo-Company", "--verify", ok=False)
+    config = read(blank / "Config/Company.toml")["company"]
+    test.assertIs(config["initialized"], True)
+    test.assertEqual(config["name"], 'Atlas "North"')
+    test.assertEqual(config["default_agent"], "EMP-0001")
+    one = read(blank / "Company/Registry.toml")["employees"]
+    test.assertEqual(list(one), ["EMP-0001"])
+    test.assertEqual(one["EMP-0001"]["role"], "Editor")
+    test.assertNotIn(one["EMP-0001"]["uuid"], identities)
+    test.assertIn("Prepare field guides", (blank / "Company/Profile.md").read_text())
+    test.assertFalse(list((blank / "Projects").glob("*/Tasks.md")))
+    snapshot = {p: p.read_bytes() for p in blank.rglob("*") if p.is_file()}
+    run("init", "Replacement", "--mission", "Overwrite", ok=False)
+    test.assertEqual(snapshot, {p: p.read_bytes() for p in blank.rglob("*") if p.is_file()})
     root = workspace / "studio"
-    for folder in ("Agents", "Company", "Config", "Projects", "Skills", "Adapters"):
+    shutil.copytree(ROOT / "Examples/Software-Studio", root)
+    for folder in ("Skills", "Adapters"):
         shutil.copytree(ROOT / folder, root / folder)
     test.assertEqual(check(root), 9)
-    shutil.copyfile(ROOT / "README.md", root / "README.md")
     new = workspace / "new"
     test.assertEqual(start(new, 'New "Studio"'), 1)
     test.assertFalse((new / "Projects/Website").exists())
@@ -89,4 +158,4 @@ with TemporaryDirectory() as tmp:
     test.assertIn("EMP-0004", report.read_text())
     test.assertIn("WEB-01", (root / "Projects/Website/MEMORY.md").read_text())
     test.assertEqual(read(registry)["employees"]["EMP-0004"], initial["EMP-0004"])
-    print("Passed chart refresh, setup, transfer, cycle, binding, override, privacy, retry and offline recovery checks.")
+    print("Passed initialization, isolation, three examples, chart refresh, setup, transfer, cycle, binding, override, privacy, retry and offline recovery checks.")

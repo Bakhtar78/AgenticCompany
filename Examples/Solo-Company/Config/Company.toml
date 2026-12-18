@@ -1,0 +1,21 @@
+[company]
+initialized = true
+id = "85b5ac10-daa5-4d3c-985d-d53ca2d6ccdc"
+name = "Fieldnote Press"
+default_agent = "EMP-0001"
+
+[policy]
+hiring_approval = "founder"
+quality_first = true
+private_models = ["local", "private"]
+
+[language]
+documentation = "en"
+conversation = "auto"
+
+[defaults]
+default_model = "general"
+default_reasoning_effort = "medium"
+
+[memory]
+strategy = "selective"

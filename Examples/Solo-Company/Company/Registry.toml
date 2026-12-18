@@ -1,0 +1,7 @@
+[employees."EMP-0001"]
+uuid = "b50b1d84-5403-434a-ae8a-0e13f0813cb0"
+name = "June"
+role = "Editor and Analyst"
+path = "Agents/Editor"
+reports_to = "FOUNDER"
+status = "active"
