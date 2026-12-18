@@ -20,6 +20,7 @@ The generated folder has no Git remote. Keep real company records in a private w
 
 ## Who reports to whom?
 
+<!-- company-chart:start -->
 ```mermaid
 flowchart TD
   FOUNDER["Founder"]
@@ -33,6 +34,7 @@ flowchart TD
   EMP-0007 --> EMP-0008["EMP-0008 · Swift · iOS Developer"]
   EMP-0007 --> EMP-0009["EMP-0009 · Droid · Android Developer"]
 ```
+<!-- company-chart:end -->
 
 ## Where work lives
 
@@ -48,4 +50,4 @@ flowchart TD
 
 A file-aware assistant or human performs the work. Markdown and TOML capture decisions, permissions and model preferences. Python is optional for validation and setup. No background service, automatic delegation, provider calls or synchronization is included.
 
-Run `python3 tools/company.py check` and `python3 tools/test_studio.py` in the original example. The second command uses disposable fixtures. See the [architecture](Docs/Architecture.md), [FAQ](Docs/FAQ.md) and [contribution guide](CONTRIBUTING.md).
+After editing the registry, run `python3 tools/company.py check` to validate it and refresh the reporting chart. Use `python3 tools/company.py check --verify` for a read-only check. Run `python3 tools/test_studio.py` in the original example. The test script uses disposable fixtures. See the [architecture](Docs/Architecture.md), [FAQ](Docs/FAQ.md) and [contribution guide](CONTRIBUTING.md).

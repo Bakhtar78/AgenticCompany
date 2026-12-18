@@ -2,6 +2,7 @@
 
 The founder can address every employee. The arrows identify managers for routine handoffs.
 
+<!-- company-chart:start -->
 ```mermaid
 flowchart TD
   FOUNDER["Founder"]
@@ -15,3 +16,4 @@ flowchart TD
   EMP-0007 --> EMP-0008["EMP-0008 · Swift · iOS Developer"]
   EMP-0007 --> EMP-0009["EMP-0009 · Droid · Android Developer"]
 ```
+<!-- company-chart:end -->

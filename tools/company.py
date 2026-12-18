@@ -39,7 +39,48 @@ def select(catalog, choices, privacy, allowed, visited):
     raise ValueError("No unused permitted destination")
 
 
-def check(root):
+BEGIN = "<!-- company-chart:start -->"
+END = "<!-- company-chart:end -->"
+
+
+def chart(staff, active):
+    lines = ["```mermaid", "flowchart TD", '  FOUNDER["Founder"]']
+    for key in sorted(active):
+        row = staff[key]
+        label = " · ".join([key, row["name"], row["role"]])
+        # Keep labels on one line and escape Mermaid delimiters.
+        label = re.sub(r'["#<>&`]', lambda m: f"#{ord(m[0])};", " ".join(label.split()))
+        lines.append(f'  {row["reports_to"]} --> {key}["{label}"]')
+    return "\n".join([BEGIN, *lines, "```", END])
+
+
+def refresh(root, block, verify):
+    changes = {}
+    for path in (root / "Company/Structure.md", root / "README.md"):
+        require(not path.is_symlink(), f"Refusing symlink: {path}")
+        original = path.read_text(encoding="utf-8") if path.exists() else ""
+        if BEGIN in original or END in original:
+            require(original.count(BEGIN) == original.count(END) == 1
+                    and original.index(BEGIN) < original.index(END), f"Invalid chart markers: {path}")
+            result = original.split(BEGIN)[0] + block + original.split(END)[1]
+        elif path.name == "README.md":
+            continue
+        else:
+            # Upgrade the original one-person starter without discarding custom notes.
+            old = "EMP-0001 reports to the founder."
+            content = original.rstrip() or "# Reporting lines"
+            if content == "# Reporting lines\n\n" + old:
+                content = "# Reporting lines"
+            result = content + "\n\n" + block + "\n"
+        if result != original:
+            changes[path] = result
+    if verify and changes:
+        raise ValueError("Stale chart. Run python3 tools/company.py check")
+    for path, result in changes.items():
+        path.write_text(result, encoding="utf-8")
+
+
+def check(root, verify=False):
     for file in root.rglob("*.toml"):
         read(file)
     staff = read(root / "Company/Registry.toml")["employees"]
@@ -81,6 +122,7 @@ def check(root):
             parent = staff[parent]["reports_to"]
     for project in (root / "Projects").glob("*/Config.toml"):
         require(read(project)["owner"] in active, "Inactive project owner")
+    refresh(root, chart(staff, active), verify)
     return len(active)
 
 
@@ -121,21 +163,20 @@ reports_to = "FOUNDER"
 status = "active"''')
     settings = (ROOT / "Config/Company.toml").read_text().split("[policy]", 1)[1]
     write("Config/Company.toml", f'[company]\nid = "{uuid4()}"\nname = {json.dumps(name, ensure_ascii=False)}\ndefault_agent = "EMP-0001"\n\n[policy]' + settings)
-    write("Company/Structure.md", "# Reporting lines\n\nEMP-0001 reports to the founder.")
     write("Company/Profile.md", "# " + name + "\n\nDefine your mission, customers and operating limits.")
     for record in ("Company/History", "Company/Roadmap", "Company/Decisions", "Shared/MEMORY", "Shared/Tasks"):
         write(record + ".md", "# " + Path(record).name)
-    write("README.md", "# " + name + "\n\nReview Company/Policies.md. Copy Templates/Project/Basic to Projects/First. Replace TASK-ID, PROJECT-NAME and OWNER-ID. Fill in the brief, set status to Assigned and ask EMP-0001 to follow AGENTS.md.")
+    write("README.md", "# " + name + "\n\nSee [reporting lines](Company/Structure.md). Run `python3 tools/company.py check` after registry changes. Review Company/Policies.md. Copy Templates/Project/Basic to Projects/First. Replace TASK-ID, PROJECT-NAME and OWNER-ID. Fill in the brief, set status to Assigned and ask EMP-0001 to follow AGENTS.md.")
     return check(root)
 
 
 if __name__ == "__main__":
     commands = argparse.ArgumentParser()
     actions = commands.add_subparsers(dest="action", required=True)
-    actions.add_parser("check")
+    actions.add_parser("check").add_argument("--verify", action="store_true", help="Fail on stale charts without writing")
     setup = actions.add_parser("start")
     setup.add_argument("destination", type=Path)
     setup.add_argument("name")
     args = commands.parse_args()
-    count = check(ROOT) if args.action == "check" else start(args.destination, args.name)
+    count = check(ROOT, args.verify) if args.action == "check" else start(args.destination, args.name)
     print("Validated active employees:", count)
