@@ -1,0 +1,8 @@
+employee_id = "EMP-REPLACE"
+[model]
+default = "general"
+[skills]
+enabled = []
+[fallback]
+enabled = false
+models = []

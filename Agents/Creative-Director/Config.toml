@@ -1,0 +1,19 @@
+employee_id = "EMP-0004"
+
+[model]
+default = "general"
+reasoning_effort = "medium"
+
+[skills]
+enabled = ["Management/Report-Writing","Design/Brand-Identity","Design/UI-Design","Business/Market-Research"]
+
+[routing]
+strategy = "task_based"
+private_only = "local"
+
+[fallback]
+enabled = true
+models = ["private", "general"]
+
+[memory]
+strategy = "selective"

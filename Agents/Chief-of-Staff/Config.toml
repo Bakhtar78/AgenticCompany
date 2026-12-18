@@ -1,0 +1,19 @@
+employee_id = "EMP-0001"
+
+[model]
+default = "general"
+reasoning_effort = "medium"
+
+[skills]
+enabled = ["Management/Task-Delegation","Management/Project-Planning","Management/Report-Writing","Business/Market-Research"]
+
+[routing]
+strategy = "task_based"
+private_only = "local"
+
+[fallback]
+enabled = true
+models = ["private", "general"]
+
+[memory]
+strategy = "selective"

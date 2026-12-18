@@ -1,0 +1,19 @@
+employee_id = "EMP-0006"
+
+[model]
+default = "coding"
+reasoning_effort = "medium"
+
+[skills]
+enabled = ["Management/Report-Writing","Engineering/Frontend-Development","Design/UI-Design","Testing/Code-Review"]
+
+[routing]
+strategy = "task_based"
+private_only = "local"
+
+[fallback]
+enabled = true
+models = ["private", "general"]
+
+[memory]
+strategy = "selective"
