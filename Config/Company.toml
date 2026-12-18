@@ -1,7 +1,8 @@
 [company]
-id = "papertrail_studio"
-name = "Papertrail Studio"
-default_agent = "EMP-0001"
+initialized = false
+id = ""
+name = ""
+default_agent = ""
 
 [policy]
 hiring_approval = "founder"

@@ -1,0 +1,8 @@
+employee_id = "EMP-0003"
+[model]
+default = "general"
+[skills]
+enabled = ["Design/Brand-Identity", "Management/Report-Writing"]
+[fallback]
+enabled = false
+models = []

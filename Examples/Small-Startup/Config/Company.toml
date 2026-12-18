@@ -1,0 +1,21 @@
+[company]
+initialized = true
+id = "46a74a0a-5e41-4972-b223-64b0463af428"
+name = "Batch & Bloom"
+default_agent = "EMP-0001"
+
+[policy]
+hiring_approval = "founder"
+quality_first = true
+private_models = ["local", "private"]
+
+[language]
+documentation = "en"
+conversation = "auto"
+
+[defaults]
+default_model = "general"
+default_reasoning_effort = "medium"
+
+[memory]
+strategy = "selective"

@@ -1,12 +1,12 @@
 # Two-session exercise
 
-In the fictional studio, give a file-aware assistant this direct request.
+In a disposable copy of Examples/Software-Studio, using its registry and project files, give a file-aware assistant this direct request.
 
-> Read AGENTS.md as EMP-0004. Review WEB-01 and explain how each label behaves without a connection. Add a recommendation to the training report and leave approval pending.
+> Follow the root AGENTS.md training protocol inside Examples/Software-Studio as EMP-0004. Review WEB-01 and explain how each label behaves without a connection. Add a recommendation to the training report and leave approval pending.
 
 Close the session. In another chat with the same files ask the following.
 
-> Act as EMP-0001. Reconstruct WEB-01 from the project. Identify the contributor, decision state, evidence and next person. Explain how APP-01 affects delivery.
+> Within Examples/Software-Studio act as EMP-0001. Reconstruct WEB-01 from the project. Identify the contributor, decision state, evidence and next person. Explain how APP-01 affects delivery.
 
 Expect Muse, pending approval, the website report and a feasibility check before Pixel implements anything. Ask Atlas to review the retry contract if needed. Record a founder decision separately.
 

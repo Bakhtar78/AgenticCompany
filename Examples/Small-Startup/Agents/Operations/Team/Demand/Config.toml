@@ -1,0 +1,8 @@
+employee_id = "EMP-0002"
+[model]
+default = "general"
+[skills]
+enabled = ["Business/Market-Research", "Management/Report-Writing"]
+[fallback]
+enabled = false
+models = []

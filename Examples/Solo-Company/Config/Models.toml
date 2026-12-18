@@ -1,0 +1,39 @@
+# Illustrative bindings. Configure the host before use.
+[providers.cloud]
+type = "cloud"
+base_url = "https://cloud.example.invalid/v1"
+api_key_env = "CLOUD_API_KEY"
+
+[providers.workstation]
+type = "local"
+base_url = "http://127.0.0.1:11434"
+
+[providers.internal]
+type = "self_hosted"
+base_url = "https://internal.example.invalid/v1"
+api_key_env = "INTERNAL_API_KEY"
+
+[models.general]
+provider = "cloud"
+model = "replace-general"
+reasoning_effort = "medium"
+
+[models.advanced]
+provider = "cloud"
+model = "replace-advanced"
+reasoning_effort = "high"
+
+[models.coding]
+provider = "cloud"
+model = "replace-coding"
+reasoning_effort = "medium"
+
+[models.local]
+provider = "workstation"
+model = "replace-local"
+reasoning_effort = "medium"
+
+[models.private]
+provider = "internal"
+model = "replace-private"
+reasoning_effort = "medium"

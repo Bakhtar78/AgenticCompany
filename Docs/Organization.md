@@ -8,4 +8,10 @@ Allocate the next unused EMP number and a fresh UUID. Copy Templates/Agent, fill
 
 ## Transfer and offboard
 
-Move the entire role folder into the receiving manager’s Team folder. Update registry paths for all descendants and reports_to for the transferred lead. Check for cycles, refresh Structure.md and run the validator. Reassign work and reports before suspension. Reactivate by recorded authorization or retire permanently, revoke host access and archive records with a resolvable path. Never recycle personnel numbers.
+Move the entire role folder into the receiving manager’s Team folder. Update registry paths for all descendants and reports_to for the transferred lead. Run the registry check below before handing off work. Reassign work and reports before suspension. Reactivate by recorded authorization or retire permanently, revoke host access and archive records with a resolvable path. Never recycle personnel numbers.
+
+## Refresh reporting lines
+
+After any approved registry edit run `python3 tools/company.py check` from the company root. The command validates the company first, then updates the active reporting lines in Company/Structure.md and any marked chart in README.md. Only the text between the company-chart markers is managed. Keep notes outside the markers. In an older workspace with a hand-written diagram, remove the obsolete diagram after reviewing the generated one.
+
+Use `python3 tools/company.py check --verify` in read-only environments. It fails if the chart is missing or stale. There is no background watcher.
