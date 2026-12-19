@@ -2,7 +2,7 @@
 
 Help a neighborhood bookshop send a useful weekly reading newsletter with one editorial assistant.
 
-All people, inputs and decisions are fictional. Use the shared Skills library at the repository root. Read only this example's records during the exercise.
+All people, inputs and decisions are fictional. Use the shared Framework/Skills library. Read only this example's records during the exercise.
 
 ## Practice
 
