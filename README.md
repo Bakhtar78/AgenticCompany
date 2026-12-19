@@ -4,20 +4,30 @@ Create a company of AI assistants in a repository you own. Start with one person
 
 **[Set up your company](Docs/Getting-Started.md)** · [Explore three companies](Examples/README.md) · [See the architecture](Docs/Architecture.md)
 
-## Start in your own repository
+## Start with a conversation
 
-Use **Use this template → Create a new repository**. Choose private visibility for real records. Open your copy in a file-aware assistant and say
+Open a private copy in a file-aware assistant and say
 
 > Read AGENTS.md. I want to start a company. Help me define the mission and the first employee.
 
-Or initialize the same working directory with Python 3.11+ and the standard library.
+The framework starts with no company folders. Setup creates the company, its first employee and a reporting chart. Each later session reads your own registry and project records.
+
+## Choose your starting point
+
+| Folder | What you will find |
+| --- | --- |
+| [Framework](Framework/README.md) | Standards, reusable templates, eleven skills and host guides |
+| [Examples](Examples/README.md) | Three fictional companies with decisions and evidence |
+| [Docs](Docs/Getting-Started.md) | How to start, hire, delegate, preserve knowledge and move a company |
+| [Tools](Tools/README.md) | Optional Python setup and validation commands |
+
+To create a separate workspace from a clean checkout, use Python 3.11 or newer.
 
 ```sh
-python3 tools/company.py init "Map Desk" --mission "Edit neighborhood walking guides" --agent Rowan --role "Managing Editor"
-python3 tools/company.py check --verify
+python3 Tools/company.py start ../MapDesk "Map Desk" --mission "Edit neighborhood walking guides"
 ```
 
-The first run assigns fresh identities, writes the founder-approved mission and creates one active role. A later session resumes the registered company. The template ships with no active employees or projects. Examples live outside your operational records.
+Open the new MapDesk folder to work there. The original framework stays unchanged. For setup inside a private template repository or without Python, follow [Getting Started](Docs/Getting-Started.md).
 
 ## Learn by following a decision
 
@@ -29,11 +39,8 @@ The first run assigns fresh identities, writes the founder-approved mission and 
 
 All three are fictional training cases. Their names, assignments and outcomes have no authority over your company.
 
-## Operate and grow
+## After setup
 
-- **Company, Config and Agents** hold [authority](Company/Policies.md), [identity](Docs/Agents.md), [model choices](Docs/Configuration.md) and reporting lines.
-- **Shared and Projects** retain [knowledge](Docs/Memory.md), [tasks and handoffs](Docs/Workflows.md).
-- **Templates and Skills** supply procedures for [new roles](Docs/Organization.md), [teams](Docs/Teams.md) and [skills](Docs/Skills.md).
-- **Adapters and tools** describe [host integration](Docs/Adapters.md) and provide optional offline checks.
+Use the [organization guide](Docs/Organization.md) to add employees and [memory guide](Docs/Memory.md) to resume projects. Run `python3 Tools/company.py check` after registry changes to refresh the chart. The assistant or human performs the work. Scheduling, live model calls and access enforcement belong to the host.
 
-Run `python3 tools/company.py check` after registry changes to refresh the chart. The assistant or human performs the work. Scheduling, live model calls and enforcement of access rules belong to the host. See [security](SECURITY.md), [migration](Docs/Migration.md) and [contributing](CONTRIBUTING.md).
+[Security](SECURITY.md) · [Migration](Docs/Migration.md) · [Contributing](CONTRIBUTING.md)

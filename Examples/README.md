@@ -1,6 +1,6 @@
 # Three practice companies
 
-Choose one folder as the entire scope of a rehearsal. Each has a separate registry, configuration, memory, project evidence and reporting chart. Employee numbers are local to each organization. UUIDs distinguish identities. Skills come from the framework at the repository root.
+Choose one folder as the entire scope of a rehearsal. Each has a separate registry, configuration, memory, project evidence and reporting chart. Employee numbers are local to each organization. UUIDs distinguish identities. All three use Framework/Skills.
 
 | Start here | Try changing one assumption | Check your reasoning |
 | --- | --- | --- |
@@ -10,4 +10,4 @@ Choose one folder as the entire scope of a rehearsal. Each has a separate regist
 
 Ask the assistant to read one example as a simulation. For instance, “Using only Examples/Small-Startup, reconstruct PICK-04. Who can approve the messages?” Keep changes in a scratch copy. Never copy a sample registry into a new company.
 
-From the repository root run `python3 tools/company.py check --example Small-Startup --verify`. Substitute Solo-Company or Software-Studio for the other exercises.
+From the repository root run `python3 Tools/company.py check --example Small-Startup --verify`. Substitute Solo-Company or Software-Studio for the other exercises.

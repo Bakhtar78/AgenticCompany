@@ -76,15 +76,44 @@ def refresh(root, block, verify):
         if result != original:
             changes[path] = result
     if verify and changes:
-        raise ValueError("Stale chart. Run python3 tools/company.py check")
+        raise ValueError("Stale chart. Run python3 Tools/company.py check")
     for path, result in changes.items():
         path.write_text(result, encoding="utf-8")
+
+
+WORKSPACE = ("Agents", "Projects", "Shared", "Reports", "Archive", "Company", "Config")
+
+
+def pristine(root):
+    occupied = [key for key in WORKSPACE
+                if (root / key).exists() or (root / key).is_symlink()]
+    require(not occupied, "Existing or incomplete workspace: " + ", ".join(occupied))
+    framework = root / "Framework"
+    standards = framework / "Standards"
+    cfg = read(standards / "Company.toml")
+    require(cfg["company"].get("initialized") is False and
+            all(cfg["company"][field] == "" for field in ("id", "name", "default_agent")),
+            "Expected blank framework defaults")
+    models = read(standards / "Models.toml")
+    require(cfg["defaults"]["default_model"] in models["models"], "Invalid default model")
+    for record in ("Policies.md", "Model-Policy.md", "Knowledge/Index.md",
+                   "Knowledge/Company-Standards.md"):
+        require((standards / record).is_file(), record)
+    for path in (framework / "Templates").rglob("*.toml"):
+        read(path)
 
 
 def check(root, verify=False, library=None):
     root = root.resolve()
     library = (library or root).resolve()
-    for folder in ("Config", "Company", "Agents", "Projects", "Templates"):
+    if not (root / "Config/Company.toml").exists():
+        require(root == library, "Missing workspace configuration")
+        pristine(root)
+        return 0
+    skills = library / "Framework/Skills"
+    if not skills.is_dir():
+        skills = library / "Skills"  # Earlier private workspaces
+    for folder in ("Config", "Company", "Agents", "Projects"):
         for file in (root / folder).rglob("*.toml"):
             read(file)
     staff = read(root / "Company/Registry.toml")["employees"]
@@ -127,8 +156,8 @@ def check(root, verify=False, library=None):
             aliases.append(role["routing"]["private_only"])
         require(set(aliases) <= models.keys(), "Invalid model alias")
         for skill in role["skills"]["enabled"]:
-            path = (library / "Skills" / skill / "SKILL.md").resolve()
-            require(path.is_relative_to(library / "Skills") and path.is_file(), skill)
+            path = (skills / skill / "SKILL.md").resolve()
+            require(path.is_relative_to(skills) and path.is_file(), skill)
         seen = {key}
         parent = row["reports_to"]
         while parent != "FOUNDER":
@@ -146,21 +175,14 @@ EXAMPLES = ("Solo-Company", "Small-Startup", "Software-Studio")
 
 
 def initialize(root, name, mission, agent="Coordinator", role="Chief of Staff"):
-    """Build and validate the first employee before committing the ready flag."""
+    """Validate a staged company before installing operational directories."""
     root = root.resolve()
     fields = [value.strip() for value in (name, mission, agent, role)]
     require(all(v and v.isprintable() for v in fields), "Use nonempty single-line values")
     name, mission, agent, role = fields
-    settings = root / "Config/Company.toml"
-    require(read(settings)["company"].get("initialized") is False,
-            "Company already initialized or missing explicit setup flag")
-    for folder in ("Agents", "Projects", "Company", "Config", "Shared"):
-        require(not (root / folder).is_symlink(), "Refusing linked workspace folder")
-    check(root, verify=True)
-    original = settings.read_text(encoding="utf-8")
-    registry = root / "Company/Registry.toml"
-    require(registry.read_text().strip() == "[employees]", "Review the existing registry")
-    require(not settings.is_symlink() and not registry.is_symlink(), "Refusing linked settings")
+    pristine(root)
+    standards = root / "Framework/Standards"
+    original = (standards / "Company.toml").read_text(encoding="utf-8")
     staff_id, company_id = str(uuid4()), str(uuid4())
     quote = lambda value: json.dumps(value, ensure_ascii=False)
     folder = "Agents/EMP-0001"
@@ -205,43 +227,52 @@ status = "active"''',
     files["Config/Company.toml"] = "\n".join(lines)
     with TemporaryDirectory(dir=root) as tmp:
         stage = Path(tmp)
+        for directory in ("Projects", "Archive", "Reports/Technical", "Reports/Reviews",
+                          "Reports/Management"):
+            (stage / directory).mkdir(parents=True)
+            (stage / directory / ".gitkeep").touch()
         for path, data in files.items():
             dest = stage / path
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(data + "\n", encoding="utf-8")
-        shutil.copyfile(root / "Config/Models.toml", stage / "Config/Models.toml")
+        for policy in ("Policies.md", "Model-Policy.md"):
+            shutil.copyfile(standards / policy, stage / "Company" / policy)
+        shutil.copytree(standards / "Knowledge", stage / "Shared/Knowledge")
+        shutil.copyfile(standards / "Models.toml", stage / "Config/Models.toml")
         check(stage, library=root)
-        final = ["Company/Registry.toml", "Config/Company.toml"]
-        additions = ["Company/Structure.md"] + [path for path in files if path not in final]
-        for path in additions:
-            require(not (root / path).exists() and not (root / path).is_symlink(),
-                    f"Existing file would be lost: {path}")
-        require(settings.read_text(encoding="utf-8") == original, "Settings changed")
-        # A concurrent initializer cannot claim the same employee folder.
-        (root / folder).mkdir()
-        for path in additions + final:
-            (stage / path).replace(root / path)
+        # Recheck just before installation. Claim each folder exclusively.
+        # Publish Config last so interrupted setups never look ready.
+        pristine(root)
+        for directory in WORKSPACE:
+            target = root / directory
+            target.mkdir()
+            for item in (stage / directory).iterdir():
+                item.rename(target / item.name)
     return check(root)
 
 
-def start(root, name, mission="Define the first objective with the founder."):
-    """Keep the original separate-directory command for pristine templates."""
+def start(root, name, mission="Define the first objective with the founder.",
+          agent="Coordinator", role="Chief of Staff"):
+    """Build a self-contained private workspace without the practice companies."""
     root = root.resolve()
-    require(not root.is_relative_to(ROOT) and name.strip(), "Use a new sibling folder and name")
-    require(check(ROOT, verify=True) == 0, "Start from a pristine template")
-    root.mkdir(exist_ok=False)
-    for folder in ("Templates", "Skills", "Adapters", "Docs", "Shared/Knowledge"):
-        shutil.copytree(ROOT / folder, root / folder)
-    for file in ("AGENTS.md", ".gitignore", ".env.example", "SECURITY.md",
-                 "Company/Policies.md", "Company/Model-Policy.md", "Company/Registry.toml",
-                 "Config/Company.toml", "Config/Models.toml", "tools/company.py"):
-        (root / file).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / file, root / file)
-    for directory in ("Agents", "Projects", "Archive", "Reports/Technical", "Reports/Reviews", "Reports/Management"):
-        (root / directory).mkdir(parents=True)
-        (root / directory / ".gitkeep").touch()
-    (root / "README.md").write_text(f"# {name}\n\n[Reporting lines](Company/Structure.md) · [First task](Docs/Getting-Started.md)\n")
-    return initialize(root, name, mission)
+    require(not root.is_relative_to(ROOT), "Use a new folder outside the framework")
+    require(not root.exists(), "Destination already exists")
+    pristine(ROOT)
+    with TemporaryDirectory(dir=root.parent) as tmp:
+        stage = Path(tmp)
+        for folder in ("Framework", "Docs"):
+            shutil.copytree(ROOT / folder, stage / folder)
+        for file in ("AGENTS.md", ".gitignore", ".env.example", "SECURITY.md", "Tools/company.py"):
+            (stage / file).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / file, stage / file)
+        count = initialize(stage, name, mission, agent, role)
+        (stage / "README.md").write_text(
+            f"# {name}\n\n[Reporting lines](Company/Structure.md) · "
+            "[First task](Docs/Getting-Started.md#first-assignment)\n", encoding="utf-8")
+        root.mkdir()
+        for item in stage.iterdir():
+            item.rename(root / item.name)
+        return count
 
 
 if __name__ == "__main__":
@@ -258,6 +289,9 @@ if __name__ == "__main__":
     setup = actions.add_parser("start", help="Create a separate one-person company")
     setup.add_argument("destination", type=Path)
     setup.add_argument("name")
+    setup.add_argument("--mission", default="Define the first objective with the founder.")
+    setup.add_argument("--agent", default="Coordinator")
+    setup.add_argument("--role", default="Chief of Staff")
     args = commands.parse_args()
     try:
         if args.action == "check":
@@ -266,7 +300,7 @@ if __name__ == "__main__":
         elif args.action == "init":
             count = initialize(ROOT, args.name, args.mission, args.agent, args.role)
         else:
-            count = start(args.destination, args.name)
+            count = start(args.destination, args.name, args.mission, args.agent, args.role)
     except (ValueError, KeyError, OSError) as exc:
         commands.error(str(exc))
     if count:

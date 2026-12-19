@@ -6,8 +6,8 @@ Hosts interpret model aliases and supply tools. A provider change affects a bind
 
 ## Workspace boundaries
 
-The framework provides Templates, Skills, Docs, Adapters and tools. The working company owns Company, Config, Agents, Projects, Shared, Reports and Archive. Examples contains three independent training registries that use the shared skill definitions. The normal check is scoped to the working company. Use an explicit example name to validate a practice case.
+Framework contains Standards, Templates, Skills and Adapters. Docs explains the workflow. Tools contains optional offline utilities. The working company owns Company, Config, Agents, Projects, Shared, Reports and Archive. Examples contains three independent training registries that use the shared skill definitions. The normal check is scoped to the working company. Use an explicit example name to validate a practice case.
 
 ## Initialization
 
-A blank company has an explicit false flag and empty identity fields. Initialization prepares the first employee and chart in a temporary directory, validates them, then installs the records and sets the flag last. A failed or interrupted installation with existing records requires reconciliation before work continues. See [setup](Getting-Started.md) for recovery.
+The public repository contains only defaults in Framework/Standards. The absence of all seven operational folders signals a clean start. Initialization prepares the first employee and chart in a temporary directory, validates them, then installs the records and installs Config last. A failed or interrupted installation with existing records requires reconciliation before work continues. See [setup](Getting-Started.md) for recovery.
