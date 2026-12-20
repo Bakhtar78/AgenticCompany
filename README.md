@@ -1,46 +1,31 @@
 # Agentic Company
 
-Create a company of AI assistants in a repository you own. Start with one person, give them a repeatable skill and add a team when the work needs separate owners. Identities, responsibilities and decisions stay in files when models change.
+Run a company of AI assistants from files you own. Start with one coordinator. Change models or replace a manager while preserving the people, evidence and work behind each decision.
 
-**[Set up your company](Docs/Getting-Started.md)** · [Explore three companies](Examples/README.md) · [See the architecture](Docs/Architecture.md)
+**[Start a company](Docs/Getting-Started.md)** · [Principles](PRINCIPLES.md) · [Operating rules](Framework/Operations.md) · [Pilot roadmap](ROADMAP.md)
 
-## Start with a conversation
+## Try it without Python
 
-Open a private copy in a file-aware assistant and say
+Create a private copy of this template. Give a file-aware assistant the following request.
 
-> Read AGENTS.md. I want to start a company. Help me define the mission and the first employee.
+> Read AGENTS.md. Start a company called Map Desk to edit neighborhood walking guides. Appoint Rowan as Managing Editor. Show me the appointment and wait for my first project.
 
-The framework starts with no company folders. Setup creates the company, its first employee and a reporting chart. Each later session reads your own registry and project records.
+Setup copies the starter into one Company folder. You can choose a different folder name at setup. Verify that EMP-0001 holds POS-0001 through APT-0001. Then try the [first assignment](Docs/Getting-Started.md#first-assignment). A new session should be able to resume from the task and report.
 
-## Choose your starting point
-
-| Folder | What you will find |
+| Folder | When to open it |
 | --- | --- |
-| [Framework](Framework/README.md) | Standards, reusable templates, eleven skills and host guides |
-| [Examples](Examples/README.md) | Three fictional companies with decisions and evidence |
-| [Docs](Docs/Getting-Started.md) | How to start, hire, delegate, preserve knowledge and move a company |
-| [Tools](Tools/README.md) | Optional Python setup and validation commands |
+| [Framework](Framework/README.md) | Apply operating rules or copy a blank project, employee, unit or skill. |
+| [Docs](Docs/Getting-Started.md) | Learn the workflow, [change a manager](Docs/Organization.md) or [practice delegation](Docs/Workflows.md). |
+| [Examples](Examples/README.md) | Review three historical cases with their original records. |
+| [Tools](Tools/README.md) | Optionally check records or prepare a workspace offline. |
+| Company (after setup) | Find the registry, employees, units, projects, settings, knowledge, summaries and archive. |
 
-To create a separate workspace from a clean checkout, use Python 3.11 or newer.
+## What to verify
 
-```sh
-python3 Tools/company.py start ../MapDesk "Map Desk" --mission "Edit neighborhood walking guides"
-```
+- **Organization.** A seat can stay vacant. Replacing the holder preserves the team's knowledge and earlier appointments.
+- **Projects.** The same [project template](Framework/Templates/Project/README.md) covers a product, service or research question. Only Workspace needs a specialist layout.
+- **Tasks.** The coordinator issues numbers. An owner may split work. A transfer requires recorded managerial approval.
 
-Open the new MapDesk folder to work there. The original framework stays unchanged. For setup inside a private template repository or without Python, follow [Getting Started](Docs/Getting-Started.md).
+The pilot relies on people or file-aware assistants to apply these rules. Running agents, delivering messages, enforcing host permissions and monitoring uptime require an execution environment.
 
-## Learn by following a decision
-
-| Company | People | Exercise | Evidence |
-| --- | ---: | --- | --- |
-| [Fieldnote Press](Examples/Solo-Company/README.md) | 1 | Pick a newsletter topic | Raw clicks, delivery counts and a draft |
-| [Batch & Bloom](Examples/Small-Startup/README.md) | 4 | Allocate 36 boxes to 39 requests | Allocation table, two messages and independent review |
-| [Papertrail Studio](Examples/Software-Studio/README.md) | 9 | Decide when an offline note is safe to call saved | Website copy, retry contract and mobile test matrix |
-
-All three are fictional training cases. Their names, assignments and outcomes have no authority over your company.
-
-## After setup
-
-Use the [organization guide](Docs/Organization.md) to add employees and [memory guide](Docs/Memory.md) to resume projects. Run `python3 Tools/company.py check` after registry changes to refresh the chart. The assistant or human performs the work. Scheduling, live model calls and access enforcement belong to the host.
-
-[Security](SECURITY.md) · [Migration](Docs/Migration.md) · [Contributing](CONTRIBUTING.md)
+[Upgrade an existing workspace](Docs/Migration.md) · [Host guides](Docs/Adapters.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)

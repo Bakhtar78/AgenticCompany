@@ -1,17 +1,51 @@
-# Grow from a skill to a team
+# Replace a manager without moving the team
 
-First assign an existing skill. Add one reusable procedure when a capability is missing. Request a hire only when repeated work needs independent ownership. Use Framework/Templates/Report/Hiring-Request.md. Record the founder’s explicit approval or rejection.
+Use a disposable company created from [setup](Getting-Started.md). All IDs below are fictional. The [operating rules](../Framework/Operations.md#organization) define authority and the records required for real changes.
 
-## Hire and change roles
+Assume the founder has approved a production department and a design team. Copy Framework/Templates/Unit into Departments/DEP-0001 and Teams/TEAM-0001. Fill both profiles. Append these tables to Registry.toml. The existing empty tables stay in place.
 
-Allocate the next unused EMP number and a fresh UUID. Copy Framework/Templates/Agent, fill in all four files and register the active manager. Include the ID in folder names for duplicate titles. Record promotions, skill changes and reconfiguration in Company/History.md. Preserve identity on every change.
+```toml
+[departments.DEP-0001]
+name = "Production"
+lead = "POS-0001"
 
-## Transfer and offboard
+[teams.TEAM-0001]
+name = "Design"
+department = "DEP-0001"
+lead = "POS-0002"
 
-Move the entire role folder into the receiving manager’s Team folder. Update registry paths for all descendants and reports_to for the transferred lead. Run the registry check below before handing off work. Reassign work and reports before suspension. Reactivate by recorded authorization or retire permanently, revoke host access and archive records with a resolvable path. Never recycle personnel numbers.
+[positions.POS-0002]
+title = "Design lead"
+reports_to = "POS-0001"
 
-## Refresh reporting lines
+[positions.POS-0003]
+title = "Designer"
+reports_to = "POS-0002"
+```
 
-After any approved registry edit run `python3 Tools/company.py check` from the company root. The command validates the company first, then updates the active reporting lines in Company/Structure.md and any marked chart in README.md. Only the text between the company-chart markers is managed. Keep notes outside the markers. In an older workspace with a hand-written diagram, remove the obsolete diagram after reviewing the generated one.
+Both new seats are vacant. POS-0003 still reports to POS-0002. Its requests escalate to the holder of POS-0001 during the vacancy.
 
-Use `python3 Tools/company.py check --verify` in read-only environments. It fails if the chart is missing or stale. There is no background watcher.
+After a simulated hire, create Employees/EMP-0002 from the Agent template and fill its four files. Record the approval in Decisions.md under a Hire 02 heading. Use a new UUID and the actual start time in practice. For the dated drill assume an organization founded before April 2026.
+
+```toml
+[employees.EMP-0002]
+name = "Morgan"
+uuid = "4719c770-26a6-42db-8857-2ce27ebd1062"
+status = "active"
+
+[appointments.APT-0002]
+employee = "EMP-0002"
+position = "POS-0002"
+start = "2026-04-01T09:00:00Z"
+end = ""
+authority = "Decisions.md#hire-02"
+
+[memberships.MEM-0001]
+employee = "EMP-0002"
+unit = "TEAM-0001"
+start = "2026-04-01T09:00:00Z"
+end = ""
+authority = "Decisions.md#hire-02"
+```
+
+**Handoff drill.** Record an approved departure, hand off any work and set EMP-0002 to retired. End APT-0002 and MEM-0001 at the departure time. Leave the seat vacant, then use a new employee, appointment and membership for a successor. Update History.md and the chart after each change. Recover the old lead from APT-0002 and the current roster from open memberships. Neither the team memory nor an employee path moves.

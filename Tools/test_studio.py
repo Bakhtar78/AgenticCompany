@@ -67,25 +67,25 @@ with TemporaryDirectory() as tmp:
     content = skill.read_bytes()
     skill.unlink()
     run("init", "Trial", "--mission", "Pilot", ok=False)
-    test.assertTrue(all(not (blank / d).exists() for d in WORKSPACE))
+    test.assertFalse((blank / "Company").exists())
     skill.write_bytes(content)
     # A broken example must never prevent an independent workspace from starting.
     (blank / "Examples/Solo-Company/Config/Company.toml").write_text("bad = ")
     run("init", 'Atlas "North"', "--mission", "Prepare field guides", "--agent", "June", "--role", "Editor")
     run("check", "--verify")
     run("check", "--example", "Solo-Company", "--verify", ok=False)
-    test.assertTrue(all((blank / d).is_dir() for d in WORKSPACE))
-    test.assertIs(read(blank / "Framework/Standards/Company.toml")["company"]["initialized"], False)
-    config = read(blank / "Config/Company.toml")["company"]
+    test.assertTrue(all((blank / "Company" / d).is_dir() for d in WORKSPACE))
+    test.assertIs(read(blank / "Framework/Templates/Company/Config/Company.toml")["company"]["initialized"], False)
+    config = read(blank / "Company/Config/Company.toml")["company"]
     test.assertIs(config["initialized"], True)
     test.assertEqual(config["name"], 'Atlas "North"')
     test.assertEqual(config["default_agent"], "EMP-0001")
     one = read(blank / "Company/Registry.toml")["employees"]
     test.assertEqual(list(one), ["EMP-0001"])
-    test.assertEqual(one["EMP-0001"]["role"], "Editor")
+    test.assertEqual(read(blank / "Company/Registry.toml")["positions"]["POS-0001"]["title"], "Editor")
     test.assertNotIn(one["EMP-0001"]["uuid"], identities)
     test.assertIn("Prepare field guides", (blank / "Company/Profile.md").read_text())
-    test.assertFalse(list((blank / "Projects").glob("*/Tasks.md")))
+    test.assertFalse(list((blank / "Company/Projects").glob("*/Tasks.md")))
     snapshot = {p: p.read_bytes() for p in blank.rglob("*") if p.is_file()}
     run("init", "Replacement", "--mission", "Overwrite", ok=False)
     test.assertEqual(snapshot, {p: p.read_bytes() for p in blank.rglob("*") if p.is_file()})
@@ -95,40 +95,74 @@ with TemporaryDirectory() as tmp:
     test.assertEqual(check(root), 9)
     new = workspace / "new"
     test.assertEqual(start(new, 'New "Studio"'), 1)
-    test.assertFalse((new / "Projects/Website").exists())
+    test.assertFalse((new / "Company/Projects/Website").exists())
     with test.assertRaises(ValueError):
         start(new, "Existing")
     test.assertFalse((new / "Examples").exists())
     test.assertEqual(check(new, verify=True), 1)
     moved = workspace / "moved"
     shutil.copytree(new, moved)
-    shutil.rmtree(moved / "Framework/Adapters")
+    (moved / "Company").rename(moved / "MapDesk")
     subprocess.run([sys.executable, "-B", "Tools/company.py", "check", "--verify"],
                    cwd=moved, check=True)
-    test.assertEqual(read(new / "Company/Registry.toml"), read(moved / "Company/Registry.toml"))
+    test.assertEqual(read(new / "Company/Registry.toml"), read(moved / "MapDesk/Registry.toml"))
     diagram = new / "Company/Structure.md"
     test.assertEqual(diagram.read_text().count(" --> "), 1)
     diagram.write_text(diagram.read_text() + "\nKeep this note.\n")
     snapshot = diagram.read_bytes()
     for number, name in enumerate(("Lead", "Android", "iOS"), 2):
         key = f"EMP-{number:04}"
-        boss = "EMP-0001" if number == 2 else "EMP-0002"
-        directory = new / "Agents" / name
+        boss = "POS-0001" if number == 2 else "POS-0002"
+        directory = new / "Company/Employees" / key
         shutil.copytree(new / "Framework/Templates/Agent", directory)
         config = directory / "Config.toml"
         config.write_text(config.read_text().replace("EMP-REPLACE", key))
         with (new / "Company/Registry.toml").open("a") as out:
             out.write(f'\n[employees."{key}"]\nuuid = "{uuid4()}"\nname = "{name}"\n'
-                      f'role = "{name} Developer"\npath = "Agents/{name}"\n'
-                      f'reports_to = "{boss}"\nstatus = "active"\n')
+                      f'status = "active"\n[positions.POS-{number:04}]\ntitle = "{name} Developer"\n'
+                      f'reports_to = "{boss}"\n[appointments.APT-{number:04}]\n'
+                      f'employee = "{key}"\nposition = "POS-{number:04}"\n'
+                      'start = "2026-04-01T09:00:00Z"\nend = ""\nauthority = "History.md"\n')
     with test.assertRaisesRegex(ValueError, "Stale chart"):
         check(new, verify=True)
     test.assertEqual(diagram.read_bytes(), snapshot)
     test.assertEqual(check(new), 4)
     test.assertEqual(diagram.read_text().count(" --> "), 4)
-    test.assertIn("EMP-0002 --> EMP-0004", diagram.read_text())
+    test.assertIn("POS-0002 --> POS-0004", diagram.read_text())
     test.assertIn("Keep this note.", diagram.read_text())
     test.assertEqual(check(new, verify=True), 4)
+    # Replacing a lead never moves a subordinate. Preserve the closed appointment.
+    seats = new / "Company/Registry.toml"
+    original = seats.read_text()
+    vacant = original.replace(
+        'name = "Lead"\nstatus = "active"', 'name = "Lead"\nstatus = "retired"').replace(
+        'position = "POS-0002"\nstart = "2026-04-01T09:00:00Z"\nend = ""',
+        'position = "POS-0002"\nstart = "2026-04-01T09:00:00Z"\nend = "2026-05-01T00:00:00Z"')
+    seats.write_text(vacant)
+    test.assertEqual(check(new), 3)
+    test.assertIn("POS-0002 · Vacant", diagram.read_text())
+    test.assertIn("POS-0002 --> POS-0004", diagram.read_text())
+    test.assertTrue((new / "Company/Employees/EMP-0004").exists())
+    for bad in (original.replace("FOUNDER", "POS-0004"),
+                original.replace('position = "POS-0003"', 'position = "POS-0002"')):
+        seats.write_text(bad)
+        with test.assertRaises(ValueError):
+            check(new)
+    seats.write_text(vacant)
+    test.assertEqual(check(new, verify=True), 3)
+    replacement = new / "Company/Employees/EMP-0005"
+    shutil.copytree(new / "Framework/Templates/Agent", replacement)
+    config = replacement / "Config.toml"
+    config.write_text(config.read_text().replace("EMP-REPLACE", "EMP-0005"))
+    with seats.open("a") as out:
+        out.write(f'\n[employees.EMP-0005]\nuuid = "{uuid4()}"\nname = "Successor"\n'
+                  'status = "active"\n[appointments.APT-0005]\nemployee = "EMP-0005"\n'
+                  'position = "POS-0002"\nstart = "2026-05-01T00:00:00Z"\nend = ""\n'
+                  'authority = "History.md"\n')
+    test.assertEqual(check(new), 4)
+    test.assertIn("POS-0002 · EMP-0005", diagram.read_text())
+    test.assertEqual(read(seats)["appointments"]["APT-0002"]["employee"], "EMP-0002")
+    test.assertIn("POS-0002 --> POS-0004", diagram.read_text())
     registry = root / "Company/Registry.toml"
     initial = read(registry)["employees"]
     test.assertNotEqual(initial["EMP-0001"]["uuid"],
@@ -169,11 +203,11 @@ with TemporaryDirectory() as tmp:
         check(root)
     report = root / "Projects/Website/Reports/WEB-01.md"
     evidence = report.read_bytes()
-    shutil.rmtree(root / "Framework/Adapters")
+    (root / "Framework/Operations.md").unlink()
     path.unlink()
     test.assertEqual(report.read_bytes(), evidence)
     test.assertIn("Approval pending", report.read_text())
     test.assertIn("EMP-0004", report.read_text())
     test.assertIn("WEB-01", (root / "Projects/Website/MEMORY.md").read_text())
     test.assertEqual(read(registry)["employees"]["EMP-0004"], initial["EMP-0004"])
-    print("Passed initialization, isolation, three examples, chart refresh, setup, transfer, cycle, binding, override, privacy, retry and offline recovery checks.")
+    print("Passed initialization, isolation, three examples, chart refresh, vacancy, succession, transfer, cycle, binding, override, privacy, retry and offline recovery checks.")

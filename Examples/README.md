@@ -1,4 +1,6 @@
-# Three practice companies
+# Three historical practice companies
+
+These cases retain the earlier nested layout and task IDs for reproducible exercises. For new records use the [company starter](../Framework/Templates/Company/) and [current handoff drill](../Docs/Workflows.md).
 
 Choose one folder as the entire scope of a rehearsal. Each has a separate registry, configuration, memory, project evidence and reporting chart. Employee numbers are local to each organization. UUIDs distinguish identities. All three use Framework/Skills.
 

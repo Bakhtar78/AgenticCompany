@@ -1,0 +1,22 @@
+# Paths follow the ID. An empty end means an open appointment.
+[employees.EMP-0001]
+uuid = "{{employee_uuid}}"
+name = "{{employee}}"
+status = "active"
+
+[positions.POS-0001]
+title = "{{role}}"
+reports_to = "FOUNDER"
+
+[appointments.APT-0001]
+employee = "EMP-0001"
+position = "POS-0001"
+start = "{{start}}"
+end = ""
+authority = "History.md#founding"
+
+[departments]
+
+[teams]
+
+[memberships]

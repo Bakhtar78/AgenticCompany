@@ -1,16 +1,13 @@
-# Move an existing company
+# Preserve an existing company
 
-Freeze writes, inventory authorized files and back up the source. Restore to a private destination preserving UUIDs and history. Reconnect secrets separately. Compare the inventory and restrict provider access before resuming.
+For a pilot workspace, freeze writes and copy the whole private workspace. Preserve identifiers, history, approvals, custody references and permissions. Reconnect secrets separately. The company folder may be renamed as a single unit. Leave exactly one direct child with Registry.toml and Config/Company.toml. Check the chart and recover a known task in a fresh session before retiring the old copy.
 
-Run the check and open a fresh session with a different model. Recover the owner, decision, report and next action for a known task. If the results disagree, stop writes and return to the original workspace. Use the starter only for a new organization.
+## Earlier layouts
 
-## Upgrading an earlier workspace
+Existing companies and the three historical examples can retain their old layout. The optional checker still reads earlier root Config/Company.toml records. Do not initialize over them. Converting is a separate, approved operation. There is no automatic migration.
 
-Keep an existing company in its own private repository. Do not initialize over it or replace its registry. Work in a backup first.
-
-1. Copy the new Framework, Docs and Tools into the backup. On case-insensitive systems rename the old tools directory through an intermediate name before installing Tools. Preserve any custom scripts.
-2. Review and merge your own earlier Skills, Templates and Adapters into their matching Framework subdirectories. Keep skill references relative to Framework/Skills. Preserve all customized policies and employee records. Review the new AGENTS.md alongside your existing instructions.
-3. For an established company keep its Config/Company.toml and IDs. Add initialized = true under [company] only when the registry, profiles and policies are consistent. An older valid registry without the flag remains readable.
-4. Run `python3 Tools/company.py check`, inspect Company/Structure.md and compare a known task, owner UUID and report with the backup. Run `python3 Tools/company.py check --verify` before switching over.
-
-For a previous unused template with empty operational folders, take a fresh copy instead of merging layouts. For a partial setup, inspect existing files and finish the missing records by hand using [the setup guide](Getting-Started.md#file-only-setup). Preserve existing IDs.
+1. Back up the entire workspace and verify the inventory. Work on a private copy with writes frozen. Keep the original unchanged for rollback. Inventory customized policies, skills, adapters, chart notes and task references.
+2. In a separate clean copy, create a single Company folder. Preserve the former Company contents and move Config, Projects, Reports and Archive inside it. Map Shared material to Knowledge. Preserve both versions where filenames collide. Add missing standard folders and TaskIndex.md from the starter. Keep initialized false during reconciliation.
+3. Map each old registry path to Employees/<EMP-ID>. Separate nested staff before moving parent records. Preserve UUIDs, employee settings and personal memory. Move team knowledge to stable Teams/<TEAM-ID> folders, preserving attribution. Reconcile departments with the founder.
+4. Map former management edges to positions and create approved appointments and memberships. Preserve original evidence. Use the migration time for newly confirmed appointments when earlier dates are unknown. Record the mapping in History.md. Review policies, aliases, AGENTS.md and custom skills. Keep unrelated specialist project files under Workspace and preserve prior report links or record redirects.
+5. Reconcile existing project and task IDs with the index. Preserve historical IDs and links. Resolve conflicts before issuing new numbers. Verify authority, active owners, every manager chain, charts, project memory and at least one previous report against the backup. Set initialized true last. On any mismatch return to the original and reconcile before resuming.

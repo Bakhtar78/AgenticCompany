@@ -1,0 +1,21 @@
+[company]
+initialized = false
+id = "{{company_uuid}}"
+name = "{{company}}"
+default_agent = "EMP-0001"
+
+[policy]
+hiring_approval = "founder"
+quality_first = true
+private_models = ["local", "private"]
+
+[language]
+documentation = "en"
+conversation = "auto"
+
+[defaults]
+default_model = "general"
+default_reasoning_effort = "medium"
+
+[memory]
+strategy = "selective"
