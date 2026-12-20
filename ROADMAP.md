@@ -1,6 +1,6 @@
 # Path to the v0.2.0 pilot
 
-Review related steps together. The first review covers steps 1–4. The pilot remains a test target until the integration review. Use real feedback to decide which operations need code.
+Steps 1–4 established the file workflow. Steps 5–8 are ready for operator review. The [pilot guide](Docs/Pilot.md) describes the handoff and recovery procedures. Integration, measured inference and acceptance remain open until the operator records the results. This is an unreleased candidate.
 
 | Step | Scope | Exit check |
 | --- | --- | --- |

@@ -1,5 +1,11 @@
 # Unreleased
 
+## Pilot preparation, steps 5–8
+
+- Add the company directory guide, a knowledge stewardship skill and five review scopes.
+- Add optional local preflight, health alerts, scoped inboxes, manager notices and single-attempt draft execution. Keep the default file workflow independent of Python.
+- Include Harbor Works packaging and customer service records and an operator handoff guide. Integration and live inference await operator review.
+
 ## Pilot preparation, steps 1–4
 
 - Replace Basic and Advanced with one project that retains workspace, deliverables and reports.

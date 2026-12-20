@@ -2,6 +2,10 @@
 
 For a pilot workspace, freeze writes and copy the whole private workspace. Preserve identifiers, history, approvals, custody references and permissions. Reconnect secrets separately. The company folder may be renamed as a single unit. Leave exactly one direct child with Registry.toml and Config/Company.toml. Check the chart and recover a known task in a fresh session before retiring the old copy.
 
+## Updating a file-based pilot
+
+Keep existing staff, custom skills, decisions and memory. Copy the new company README into the private company only if it is missing, replacing the company name token. To assign knowledge review, add Management/Knowledge-Stewardship to the authorized employee’s enabled skills. Include the corresponding procedure with the shared skill library. Do not initialize again. If you use the optional local inbox, preserve its ignored logs separately as described in the [operator guide](Pilot.md).
+
 ## Earlier layouts
 
 Existing companies and the three historical examples can retain their old layout. The optional checker still reads earlier root Config/Company.toml records. Do not initialize over them. Converting is a separate, approved operation. There is no automatic migration.

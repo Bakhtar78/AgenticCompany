@@ -32,4 +32,4 @@ In a fresh company, ask the coordinator to create a project and issue its first 
 
 Expect Projects/PRJ-0001 with all [project files](../Framework/Templates/Project/README.md), a reservation in TaskIndex.md and one TSK-0001 heading in Tasks.md. Replace the sample fields. Ask for the output and Reports/TSK-0001.md, then open a fresh session. The assistant should recover the pending review, contributor and next action without assuming acceptance.
 
-Try the [delegation exercise](Workflows.md) or [change a manager](Organization.md).
+For an end-to-end handoff, follow the [operator guide](Pilot.md). Try the [delegation exercise](Workflows.md) or [change a manager](Organization.md).

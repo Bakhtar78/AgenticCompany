@@ -59,3 +59,17 @@ The optional ledger is Projects/<ID>/Reports/Activity.jsonl. It holds local mess
 | Handoff interrupted | Compare the last durable event, task history and report. Record any missing notice before resuming. |
 
 For a measured run record model tag, elapsed time, token counts if available, expected answer, observed draft, reviewer and decision. A reachable endpoint alone is insufficient evidence of a model run.
+
+## Operator review record
+
+Keep actual observations in the disposable project's report. Leave unobserved values blank. Record the date, host, operator and exact revision alongside the table.
+
+| Exercise | Expected evidence | Observed result and reference |
+| --- | --- | --- |
+| Setup and relocation | Named company README, same appointments and report after moving | |
+| Scope and transfer | No execution without authority or after owner change | |
+| Knowledge recovery | One reviewed summary with both sources retrievable | |
+| Loss and recovery | Alert, fallback if approved and available, then a return to ready | |
+| First draft | Correct task, model, time, usage when provided and draft for review | |
+| Retry and handoff | No second generation for the same attempted ID, manager can resume | |
+| Final acceptance | Reviewer's decision and any blockers recorded separately | |

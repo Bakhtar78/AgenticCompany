@@ -135,7 +135,8 @@ def watch(args):
             status = dict(state="fallback" if target["fallback"] else "ready",
                           employee=actor, **target)
         except OFFLINE as error:
-            status = dict(state="alert", reason=type(error).__name__)
+            reason = "Check coordinator records, approved local binding and service"
+            status = dict(state="alert", reason=reason, error=type(error).__name__)
         if status != previous:
             print(json.dumps(status), file=sys.stderr if status["state"] != "ready" else sys.stdout,
                   flush=True)
@@ -229,6 +230,7 @@ def communicate(args):
     project = inside(folder, f"Projects/{args.project}")
     path = inside(project, "Reports/Activity.jsonl")
     require(args.actor in managers or args.actor == "FOUNDER", "Inactive actor")
+    require(project.is_dir(), "Unknown project")
     if args.action == "inbox":
         if path.exists():
             with ledger(path) as (events, _):
@@ -239,8 +241,9 @@ def communicate(args):
 
     require(re.fullmatch(MSG, args.id), "Use a stable MSG- identifier")
     if args.action == "send":
-        body = sys.stdin.read(4001).strip()
-        require(body and len(body) <= 4000, "Provide 1 to 4000 characters on stdin")
+        body = sys.stdin.read(4001)
+        require(body.strip() and len(body) <= 4000, "Provide 1 to 4000 characters on stdin")
+        body = body.strip()
     with ledger(path) as (events, record):
         related = [e for e in events if e["id"] == args.id]
         if args.action == "send":
@@ -251,7 +254,9 @@ def communicate(args):
             content = dict(id=args.id, task=args.task, sender=args.actor, to=[args.to],
                            text=body, work=args.work)
             if args.work:
-                content["brief"] = [fields["Outcome and acceptance test"], fields["Dependencies and scope limits"]]
+                content["brief"] = [fields["Outcome and acceptance test"],
+                                    fields["Dependencies and scope limits"]]
+                content["reviewer"] = fields["Reviewer"]
             if related:
                 require(all(related[0].get(k) == v for k, v in content.items()),
                         "Identifier already used for a different message")
@@ -271,6 +276,7 @@ def communicate(args):
                 "Already attempted. Inspect the ledger before any new request.")
         fields, people = scope(folder, project, job["task"], managers)
         require(fields["Owner"] == args.actor and job["sender"] in people, "Stale request")
+        require(job["reviewer"] == fields["Reviewer"], "Reviewer changed. Review the request.")
         require(job["brief"] == [fields["Outcome and acceptance test"], fields["Dependencies and scope limits"]],
                 "Task brief changed. Issue a new request after review.")
         # No inference has occurred before this preflight completes.
