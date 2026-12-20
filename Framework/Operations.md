@@ -42,3 +42,7 @@ Use UTC timestamps and half-open intervals. Start a replacement at or after the 
 Write Projects/<ID>/Reports/<task>.md with task, contributor, date, objective, expected and observed results, limitations, time and costs if known, actual model attempts, review, decision evidence, risks and next owner. Cite the deliverable version or custodian. Separate observations, recommendations and approval. For independent review identify the reviewer and contributor separately.
 
 Update Tasks.md and MEMORY.md together, append History.md and record accepted versions in Deliverables/README.md. Never discard prior evidence when summarizing. A fresh session must recover the owner, state, evidence, authority and next action without chat history. Company-level Reports/ may reference project reports without duplicating them.
+
+## Knowledge review
+
+Assign the [stewardship skill](Skills/Management/Knowledge-Stewardship/SKILL.md) within an issued task. Keep source evidence at its original scope. The receiving owner must review promotion to a wider audience. Preserve conflicting evidence and record any replacement before updating working memory. See [the five scopes](../Docs/Memory.md).

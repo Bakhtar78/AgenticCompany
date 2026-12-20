@@ -11,6 +11,6 @@ Read PRINCIPLES.md and the relevant section of Framework/Operations.md. Use the 
 
 ## Work in an initialized company
 
-Read Policies.md, Model-Policy.md and Registry.toml inside the chosen folder. Resolve an employee by ID or unique name, otherwise use default_agent. Require active status, an open appointment and valid authority. Resolve management through positions. Never infer approval.
+Use the company README.md as a directory when needed. Read Policies.md, Model-Policy.md and Registry.toml inside the chosen folder. Resolve an employee by ID or unique name, otherwise use default_agent. Require active status, an open appointment and valid authority. Resolve management through positions. Never infer approval.
 
 Read the selected employee's four files under Employees/<ID>, necessary enabled skills, scoped unit notes, project brief, task, memory and latest report. Follow Framework/Operations.md for numbering, direct requests, delegation, evidence and handoff. Never run unnumbered work. On resumption check manager notices in relevant project histories. File access alone cannot start other agents. State what was observed and what remains pending.
