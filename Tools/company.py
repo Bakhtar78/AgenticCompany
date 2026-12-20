@@ -281,7 +281,7 @@ def start(root, name, mission="Define the first objective with the founder.",
         for folder in ("Framework", "Docs"):
             shutil.copytree(ROOT / folder, stage / folder)
         for file in ("AGENTS.md", ".gitignore", ".env.example", "SECURITY.md",
-                     "PRINCIPLES.md", "ROADMAP.md", "Tools/company.py", "Tools/README.md"):
+                     "PRINCIPLES.md", "ROADMAP.md", "Tools/company.py", "Tools/pilot.py", "Tools/README.md"):
             (stage / file).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / file, stage / file)
         count = initialize(stage, name, mission, agent, role)
