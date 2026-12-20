@@ -1,6 +1,6 @@
 # Working with a host
 
-Give the host the root AGENTS.md and the private workspace. Check the actual read, write and model permissions before loading scoped records. Use the company's Config/Models.toml to resolve aliases. A read-only session can return a proposed patch. No guide starts a model or synchronizes chats.
+Give the host the root AGENTS.md and the private workspace. Check the actual read, write and model permissions before loading scoped records. Use the company's Config/Models.toml to resolve aliases. A read-only session can return a proposed patch. See the [local pilot](Pilot.md) for an explicit, task-scoped model request.
 
 | Host | How to start |
 | --- | --- |

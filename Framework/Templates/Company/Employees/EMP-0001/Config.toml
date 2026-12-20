@@ -2,7 +2,7 @@ employee_id = "EMP-0001"
 [model]
 default = "general"
 [skills]
-enabled = ["Management/Project-Planning", "Management/Report-Writing", "Management/Task-Delegation"]
+enabled = ["Management/Project-Planning", "Management/Report-Writing", "Management/Task-Delegation", "Management/Knowledge-Stewardship"]
 [fallback]
 enabled = false
 models = []

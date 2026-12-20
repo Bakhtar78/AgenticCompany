@@ -47,7 +47,9 @@ A matching extract from History.md shows why work could start.
 ```md
 ## Decision 07
 
-2026-04-03T08:30:00Z · TSK-0036-001 · EMP-0001 approved EMP-0002's request to delegate weighing both samples to EMP-0003 for specialist equipment access. Scope excludes purchase or shipment.
+TSK-0036-001 · EMP-0001 approved transfer from EMP-0002 to EMP-0003
+
+2026-04-03T08:30:00Z · Weigh both samples using specialist equipment. Scope excludes purchase or shipment.
 
 2026-04-03T08:31:00Z · EMP-0002 assigned TSK-0036-001 to EMP-0003 under Decision 07. Notice for EMP-0001. Next owner EMP-0003.
 ```

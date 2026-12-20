@@ -9,3 +9,6 @@
 __pycache__/
 .DS_Store
 *.log
+# Optional local runtime events may contain private messages.
+**/Reports/Activity.jsonl
+**/Reports/Health.jsonl

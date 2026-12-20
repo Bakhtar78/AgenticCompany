@@ -16,9 +16,13 @@ Setup copies the starter into one Company folder. You can choose a different fol
 | --- | --- |
 | [Framework](Framework/README.md) | Apply operating rules or copy a blank project, employee, unit or skill. |
 | [Docs](Docs/Getting-Started.md) | Learn the workflow, [change a manager](Docs/Organization.md) or [practice delegation](Docs/Workflows.md). |
-| [Examples](Examples/README.md) | Review three historical cases with their original records. |
-| [Tools](Tools/README.md) | Optionally check records or prepare a workspace offline. |
+| [Examples](Examples/README.md) | Start with Harbor Works or replay three historical cases. |
+| [Tools](Tools/README.md) | Optionally prepare a workspace, check records or use the local pilot. |
 | Company (after setup) | Find the registry, employees, units, projects, settings, knowledge, summaries and archive. |
+
+## Pilot workspace
+
+Open the [company guide](Framework/Templates/Company/README.md) to find the owner of each record. Try [Harbor Works](Examples/Pilot/README.md) in a disposable copy. It pairs a physical packaging decision with a service handoff. The [operator guide](Docs/Pilot.md) covers manual delivery, optional local messages, a coordinator health probe and one measured draft request.
 
 ## What to verify
 
@@ -26,6 +30,6 @@ Setup copies the starter into one Company folder. You can choose a different fol
 - **Projects.** The same [project template](Framework/Templates/Project/README.md) covers a product, service or research question. Only Workspace needs a specialist layout.
 - **Tasks.** The coordinator issues numbers. An owner may split work. A transfer requires recorded managerial approval.
 
-The pilot relies on people or file-aware assistants to apply these rules. Running agents, delivering messages, enforcing host permissions and monitoring uptime require an execution environment.
+The core workflow uses files. The optional CLI can queue a scoped message and request a local draft. The operator controls execution and approval. The host enforces real permissions.
 
 [Upgrade an existing workspace](Docs/Migration.md) · [Host guides](Docs/Adapters.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)

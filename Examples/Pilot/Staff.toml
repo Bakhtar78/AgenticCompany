@@ -1,0 +1,16 @@
+# Append only to the disposable training registry.
+[employees.EMP-0002]
+name = "Casey"
+uuid = "c65ea1c4-505a-4879-9ae0-cacdd768e55b"
+status = "active"
+
+[positions.POS-0002]
+title = "Packaging reviewer"
+reports_to = "POS-0001"
+
+[appointments.APT-0002]
+employee = "EMP-0002"
+position = "POS-0002"
+start = "2026-03-02T09:00:00Z"
+end = ""
+authority = "Decisions.md#training-hire"

@@ -35,10 +35,20 @@ Use UTC timestamps and half-open intervals. Start a replacement at or after the 
 3. Before execution verify one reservation, one matching Tasks.md heading, valid parent, outcome, acceptance test, active owner, reviewer and authority. If a number conflicts, a writer is concurrent or a record is incomplete, stop and reconcile first. Use one issuing session at a time. Files alone provide no locking. Use a pending request when the issuer is unavailable.
 4. The owner may split work and retain children without another approval. Give each child its own test. If the owner reports to FOUNDER, the founder is the approving manager. To delegate for expertise or capacity, propose a recipient, scope, reason and dependencies. Keep the current owner until their direct manager approves the specific transfer. Apply the vacancy rule above. Resolve the manager from the transferring owner’s appointment. Record who approved, when and the evidence before the recipient starts. A rejection leaves the owner unchanged. The parent owner integrates results and remains accountable.
 5. Move Created → Assigned → In Progress → Review → Completed. Record blockers and resume state, return failed reviews to In Progress and give cancellations a reason. Close a parent only after all children are accepted or explicitly cancelled, the combined test passes and the designated authority accepts the result.
-6. On direct founder assignment and every status change, append a notice for the resolved manager to project History.md. Include task, actor, state, evidence and next owner. Managers check notices on resumption. Delivery is manual until a host provides messaging.
+6. On direct founder assignment and every status change, append a notice for the resolved manager to project History.md. Include task, actor, state, evidence and next owner. Managers check notices on resumption. The project history remains authoritative even when a host also sends a notice.
 
 ## Evidence and handoff
 
 Write Projects/<ID>/Reports/<task>.md with task, contributor, date, objective, expected and observed results, limitations, time and costs if known, actual model attempts, review, decision evidence, risks and next owner. Cite the deliverable version or custodian. Separate observations, recommendations and approval. For independent review identify the reviewer and contributor separately.
 
 Update Tasks.md and MEMORY.md together, append History.md and record accepted versions in Deliverables/README.md. Never discard prior evidence when summarizing. A fresh session must recover the owner, state, evidence, authority and next action without chat history. Company-level Reports/ may reference project reports without duplicating them.
+
+## Knowledge review
+
+Assign the [stewardship skill](Skills/Management/Knowledge-Stewardship/SKILL.md) within an issued task. Keep source evidence at its original scope. The receiving owner must review promotion to a wider audience. Preserve conflicting evidence and record any replacement before updating working memory. See [the five scopes](../Docs/Memory.md).
+
+## Messages and recovery
+
+Scope every message to an issued task and permitted participants. Keep a stable message ID, sender, recipient and next action. A request to prepare a draft never changes ownership or grants permissions. Notify the current manager of assignments, status changes and interrupted work. Follow the [pilot guide](../Docs/Pilot.md) for manual or local delivery.
+
+Before retrying, inspect the task, previous attempt and any external effects. Switch only to an approved destination within the current data boundary. If the outcome is uncertain, preserve evidence and ask the responsible owner to reconcile it. Treat all generated text as a draft until reviewed.

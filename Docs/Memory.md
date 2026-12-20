@@ -1,5 +1,23 @@
-# How to resume
+# Manage knowledge without losing evidence
 
-Read the task and most recent report before relying on a summary. Personal memory holds individual lessons. Team memory holds working agreements. Project memory records decisions, evidence and next steps. Department memory preserves reviewed unit practices. Company memory holds reviewed lessons that apply across projects.
+A coordinator can start with the [stewardship skill](../Framework/Skills/Management/Knowledge-Stewardship/SKILL.md). Add a specialist only when reviews need a separate owner. Run a review at handoff, when a decision changes, when evidence conflicts or when an index entry comes due. No background process scans private memories.
 
-Append history before condensing stale context. Record the source, date, limits and replacement for a superseded decision. Resolve conflicting claims against the decision maker’s recorded authorization. Never rewrite a rejected proposal as accepted.
+| Scope | Working summary inside the company | Who reviews a proposed change |
+| --- | --- | --- |
+| Individual | Employees/<ID>/MEMORY.md | Employee within their remit |
+| Team | Teams/<ID>/MEMORY.md | Current team lead |
+| Department | Departments/<ID>/MEMORY.md | Current department lead |
+| Project | Projects/<ID>/MEMORY.md | Project owner |
+| Company | Knowledge/MEMORY.md, linked from Knowledge/Index.md | Founder or explicitly authorized knowledge owner |
+
+## A review in practice
+
+Two sample reports give the same packing advice. TSK-0012 records 12 damaged cartons out of 100 without dividers. TSK-0019 records 3 out of 100 with dividers on a later shipment. A designer proposes mandatory dividers for every product.
+
+The steward keeps both observations and flags the different shipments. The evidence supports a controlled trial for that carton size. It cannot establish the cause or justify a company-wide mandate. The team lead can review the trial proposal. Keep it pending until a decision is recorded.
+
+Use a short entry with **claim, scope, source tasks, evidence location, status, reviewer, decision reference, replacement and next review date**. Give a new observation its own evidence even when the summary is shared.
+
+## Recover or correct
+
+Find the project task, original report and decision before relying on the summary. If new evidence reverses the guidance, append a dated correction and replacement link to the relevant history. Restore a previous summary only after checking the original authority and current scope. Preserve the rejected version and its reason. A recipient who lacks source access gets an approved extract or a referral to the custodian.
