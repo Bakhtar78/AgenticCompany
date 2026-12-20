@@ -1,10 +1,12 @@
 # Contributing
 
-Use fictional inputs and English records. Run these checks from a fresh template with Python 3.11 or newer.
+Use English and fictional data. Keep real records outside this repository. For a change to the operating rules, rehearse [setup](Docs/Getting-Started.md), [a vacancy](Docs/Organization.md) and [delegation](Docs/Workflows.md) in a disposable private copy. Report any manual steps or untested assumptions.
+
+When changing the optional helper, also run the existing offline checks from a fresh template with Python 3.11 or newer.
 
 ```sh
 python3 Tools/company.py check --verify
 python3 Tools/test_studio.py
 ```
 
-Keep company records out of the framework. Work on practice cases inside Examples. State which outcomes were simulated and include a reproducible case for each defect.
+Keep historical training records isolated and include a reproducible case for each defect.

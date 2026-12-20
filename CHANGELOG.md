@@ -1,7 +1,13 @@
 # Unreleased
 
-- The public root contains Framework, Docs, Examples and Tools. Operational folders appear at setup. See [migration](Docs/Migration.md) before upgrading an existing company.
-- A new repository starts without an active company. Initialize it in place through conversation, Python or file editing.
-- Solo-Company, Small-Startup and Software-Studio demonstrate one, four and nine employees. The original software studio now lives entirely under Examples/Software-Studio for its business records.
-- Registry checks refresh managed charts. Read-only validation uses --verify.
-- Existing organizations should preserve their own records. Review [migration](Docs/Migration.md) before updating.
+## Pilot preparation, steps 1–4
+
+- Replace Basic and Advanced with one project that retains workspace, deliverables and reports.
+- Define twelve testable principles, a roadmap, common operations and a file-only setup.
+- Collect private records under one folder. Preserve flat employee and unit paths, vacant seats, dated appointments and memberships.
+- Issue task numbers through a coordinator. Record decisions, manager notices, subtask approvals and handoffs.
+- Keep the original three examples for historical exercises. Existing companies should review [migration](Docs/Migration.md) before changing any paths.
+
+## Previous template
+
+The public framework introduced four folders, isolated training examples, optional setup and chart checks.

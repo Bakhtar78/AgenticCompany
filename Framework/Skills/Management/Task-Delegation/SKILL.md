@@ -1,15 +1,9 @@
 ---
 name: task-delegation
-description: Use this skill to delegate a task.
+description: Use this skill to split a task or propose a handoff.
 ---
-# Task Delegation
+# Task delegation
 
-Start with the approved outcome and reporting lines.
+Use the task section of Framework/Operations.md. Check the parent's owner, the outcome and the receiving employee's scope. Split only separately testable work.
 
-## Procedure
-
-Split independent deliverables. Check active status and skill access. Name one owner per task and the receiving reviewer.
-
-## Completion
-
-Return an assignment with dependencies and a measurable exit condition. Pause and escalate if two owners claim the same artifact. Record the result in the assigned project.
+The owner may split work. Keep proposed transfers pending until the owner's authorized manager approves the specific recipient and scope. Record dependencies, acceptance tests and the parent's integration responsibility. Stop on competing claims or missing authority.

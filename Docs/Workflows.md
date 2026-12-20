@@ -1,15 +1,53 @@
-# Two-session exercise
+# Practice a direct request and a handoff
 
-In a disposable copy of Examples/Software-Studio, using its registry and project files, give a file-aware assistant this direct request.
+In a disposable company, use the [organization exercise](Organization.md) with Morgan still appointed. Suppose a designer holds POS-0003 as EMP-0003. The founder asks Morgan directly to compare two physical prototypes. Use [the task rules](../Framework/Operations.md#projects-and-tasks). Assume the last issued root number was 35.
 
-> Follow the root AGENTS.md training protocol inside Examples/Software-Studio as EMP-0004. Review WEB-01 and explain how each label behaves without a connection. Add a recommendation to the training report and leave approval pending.
+| ID | Outcome | Owner at creation |
+| --- | --- | --- |
+| TSK-0036 | Recommend one prototype with reasons | EMP-0002 |
+| TSK-0036-001 | Check sample weights against the brief | EMP-0002 |
+| TSK-0036-002 | Compare supplier estimates | EMP-0002 |
 
-Close the session. In another chat with the same files ask the following.
+1. The coordinator reserves each ID once. The parent stays with Morgan. Record a notice for EMP-0001 without waiting for a second approval of the founder's instruction.
+2. Morgan wants the designer to weigh the samples. Leave the transfer pending. A message from the designer alone cannot authorize it. If EMP-0001 approves, cite that decision and change only the first child's owner to EMP-0003.
+3. Test an early completion request. Keep the parent open while a child awaits review. For a physical sample, record version, location, custodian and acceptance evidence. For a service, use the signed completion record or authorized reference.
+4. Resume as the manager. Recover the requester, both owners, pending decisions and evidence from the project. Reject a duplicated number, an orphan child and an assignment to an inactive employee.
 
-> Within Examples/Software-Studio act as EMP-0001. Reconstruct WEB-01 from the project. Identify the contributor, decision state, evidence and next person. Explain how APP-01 affects delivery.
+## Replay a historical example
 
-Expect Muse, pending approval, the website report and a feasibility check before Pixel implements anything. Ask Atlas to review the retry contract if needed. Record a founder decision separately.
+In a disposable copy of Examples/Software-Studio, ask EMP-0004 to explain WEB-01 and leave the recommendation pending. In another session ask EMP-0001 to reconstruct it from the records. Expect Muse, pending approval, website evidence and a feasibility check before Pixel implements anything. This case retains its original identifiers.
 
-## Task lifecycle
+## What the records look like
 
-Created → Assigned → In Progress → Review → Completed after acceptance. Return a rejected review to In Progress. Record a blocker and resume only after resolution. Cancel explicitly with a reason. Keep one task record and link it elsewhere.
+For this drill the project is PRJ-0003. The coordinator appends this row to TaskIndex.md.
+
+```md
+| TSK-0036-001 | PRJ-0003 | [Weight check](Projects/PRJ-0003/Tasks.md#tsk-0036-001) |
+```
+
+The following is a fictional example **after** manager approval. Keep evidence of the original request and the decision in project History.md. The project task is the only source of current ownership.
+
+```md
+## TSK-0036-001
+
+- Parent — TSK-0036
+- Requested by — EMP-0002
+- Owner — EMP-0003
+- Reviewer — EMP-0002
+- State — Assigned
+- Outcome and acceptance test — weigh both samples and report measured grams against the 450 g limit.
+- Dependencies and scope limits — use the two tagged samples in the design room.
+- Delegation authority and evidence — EMP-0001 approved this transfer in History.md#decision-07.
+- Report and deliverables — Reports/TSK-0036-001.md pending
+- Next action — EMP-0003 records both measurements.
+```
+
+A matching extract from History.md shows why work could start.
+
+```md
+## Decision 07
+
+2026-04-03T08:30:00Z · TSK-0036-001 · EMP-0001 approved EMP-0002's request to delegate weighing both samples to EMP-0003 for specialist equipment access. Scope excludes purchase or shipment.
+
+2026-04-03T08:31:00Z · EMP-0002 assigned TSK-0036-001 to EMP-0003 under Decision 07. Notice for EMP-0001. Next owner EMP-0003.
+```

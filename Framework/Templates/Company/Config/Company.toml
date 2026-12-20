@@ -1,8 +1,8 @@
 [company]
 initialized = false
-id = ""
-name = ""
-default_agent = ""
+id = "{{company_uuid}}"
+name = "{{company}}"
+default_agent = "EMP-0001"
 
 [policy]
 hiring_approval = "founder"
