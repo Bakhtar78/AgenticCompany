@@ -1,5 +1,10 @@
 # Unreleased
 
+## Portable sessions
+
+- Define primary and supporting roles, scoped tool checks and recovery after context reduction in the [operating rules](Framework/Operations.md#session-roles-and-tool-access).
+- Add [host walkthroughs](Docs/Adapters.md) and a [handoff drill](Docs/Workflows.md#recover-after-a-host-change). No host setup or record migration is required.
+
 ## Pilot preparation, steps 5–8
 
 - Add the company directory guide, a knowledge stewardship skill and five review scopes.

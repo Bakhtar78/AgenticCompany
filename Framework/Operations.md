@@ -8,6 +8,23 @@ Apply [the principles](../PRINCIPLES.md), host limits and the selected company's
 - Require explicit founder authorization for hiring, structural changes, publication, spending or security changes. Record the decision, date, source and scope in Decisions.md. Distinguish proposed, approved, rejected and superseded decisions. Never treat a review as approval.
 - A title, skill or model alias grants no tool access. Observe project restrictions on every attempt. Stop if authority, confidentiality or identity cannot be resolved.
 
+## Session roles and tool access
+
+A **primary** session coordinates an issued task for its current owner, checks authority, integrates results and routes them for review. A **supporting** session performs a bounded step and returns evidence to the primary. These are execution roles. Starting a session creates no employee, appointment, independent reviewer or transfer of ownership.
+
+Before each action, including reads and delegation, check the actor and appointment, company and project policy, task scope, recorded approvals and the actual host restrictions for that tool, target and data destination. Use their intersection. Apply these outcomes even when the host lacks a permission prompt.
+
+| Effective outcome | Action |
+| --- | --- |
+| Denied or unavailable | Skip the action. Never bypass it through another tool, model or helper. |
+| Unknown, conflicting or expired | Stop the affected work and reconcile with the responsible authority. |
+| Approval required | Wait for each required company decision and host confirmation. Neither substitutes for the other. |
+| Allowed | Perform only the specified operation within the remaining limits. |
+
+**Delegation.** Confirm permission to invoke the helper and share the selected input. Send the task ID, owner, objective, allowed inputs and actions, exclusions, cost or time limits, acceptance test and return recipient. Require the helper to verify its own access. Cap it at the originating scope even if its tools are broader. No onward delegation without explicit authority and a fresh check at each hop. If isolation cannot be verified, keep the step in the primary session within its own permissions or pause.
+
+For assistance under the same employee, keep the owner and attribute the contribution. For separately tracked work or a different employee taking responsibility, apply the [task rules](#projects-and-tasks) before work starts. A host invitation cannot approve a transfer. Return findings, evidence, actual effects, blockers and next action. The primary checks the result against the test before integration.
+
 ## Organization
 
 Registry.toml owns identities and relationships. Allocate the next unused number per prefix with at least four digits. Never recycle IDs. Preserve closed entries. A folder always uses the entity's ID.
@@ -42,6 +59,12 @@ Use UTC timestamps and half-open intervals. Start a replacement at or after the 
 Write Projects/<ID>/Reports/<task>.md with task, contributor, date, objective, expected and observed results, limitations, time and costs if known, actual model attempts, review, decision evidence, risks and next owner. Cite the deliverable version or custodian. Separate observations, recommendations and approval. For independent review identify the reviewer and contributor separately.
 
 Update Tasks.md and MEMORY.md together, append History.md and record accepted versions in Deliverables/README.md. Never discard prior evidence when summarizing. A fresh session must recover the owner, state, evidence, authority and next action without chat history. Company-level Reports/ may reference project reports without duplicating them.
+
+### Summarizing and resuming
+
+Before a handoff, context reduction or host change, keep a dated access snapshot in the scoped report and link it from project memory. Preserve task, actor and session role, recipient, actual tool and target limits (including denials and prompts), approval source, scope, expiry or remaining uses, completed effects and pending steps. Distinguish observed access from requested access. Omit credentials and private tool output. If writing is blocked, return an unsaved handoff to an authorized recipient.
+
+A summary cannot grant access. On resume, even after automatic compaction without a snapshot, reopen authorized source records, verify the current appointment, approvals and live host limits, and check previous effects before acting. Reconcile changes explicitly. Never infer consent from missing context, replay a consumed confirmation or assume a broader host relaxes the original scope. See the [recovery drill](../Docs/Workflows.md#recover-after-a-host-change).
 
 ## Knowledge review
 
