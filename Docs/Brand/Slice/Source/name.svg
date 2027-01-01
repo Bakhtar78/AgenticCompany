@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 82" fill="none" stroke="#f6f7f1" stroke-width="6.8">
+  <title>Aegentic Company</title>
+  <path d="M4 44 21 4H24L41 44M10 31H35"/>
+  <path id="e" d="M72 35Q68 42 60 42C42 42 42 13 60 13Q73 13 73 28H47"/>
+  <use href="#e" x="72"/>
+  <circle cx="95" cy="27" r="13.5"/>
+  <path d="M109 11V40Q109 54 95 54Q86 54 82 48M156 44V12M156 27C156 9 180 8 180 24V44M195 3V33Q195 42 206 41M187 15H206M218 12V44M255 21C248 7 229 13 229 27C229 42 248 47 255 33"/>
+  <circle cx="218" cy="4" r="4" fill="#f6f7f1" stroke="none"/>
+  <g stroke-width="2.1" transform="translate(46 66)">
+    <path d="M11 3A6 6 0 1 0 11 11M52 14V1L58 10L64 1V14M80 14V1H86A4 4 0 0 1 86 9H80M103 14L109 1L115 14M105 10H113M130 14V1L140 14V1M155 1L161 8L167 1M161 8V14"/>
+    <circle cx="31" cy="7" r="6.3"/>
+  </g>
+</svg>

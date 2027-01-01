@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aegentic Company — Slice</title>
+<style>
+body{background:#161716;color:#eee;font:14px Helvetica,Arial,sans-serif;max-width:1000px;margin:6vh auto;padding:0 4vw}
+header,footer,article{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:21px;letter-spacing:-.7px}small{color:#baff36;letter-spacing:2px}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 32px}
+img{display:block;width:100%;border-radius:14px}a{color:inherit;text-underline-offset:4px}
+article>a:first-child{width:100%}article img.icon{width:48px;border-radius:10px}
+footer{border-top:1px solid #444;padding-top:20px}
+@media(max-width:520px){main{grid-template-columns:1fr;gap:32px}}
+</style>
+<header><h1>Aegentic Company</h1><small>04 / SLICE</small></header>
+<main></main>
+<footer>Transparent SVG <a download href="slice-lime-transparent.svg">Lime ↓</a><a download href="slice-dark-transparent.svg">Dark ↓</a></footer>
+<script>
+for(const mode of ['ink','paper','lime']){
+ const base=`slice-${mode}`
+ document.querySelector('main').insertAdjacentHTML('beforeend',`<article>
+ <a download href="${base}-stacked.svg"><img src="${base}-stacked.svg" alt="Download ${mode} lockup"></a>
+ <a download href="${base}.svg"><img class="icon" src="${base}.svg" alt="Download ${mode} icon"></a>
+ <b>${mode.toUpperCase()}</b><a download href="${base}.svg">Icon ↓</a></article>`)
+}
+</script>
+</html>
