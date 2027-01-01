@@ -2,6 +2,8 @@
 
 ## Correspondence
 
+- Signal the recipient after saving mail. Add an optional [OpenCode session reminder and one-shot local draft](Docs/Mail-Notices.md). Both require explicit setup.
+
 - Allow direct employee and founder mail, combined inboxes and explicit receipts. Permit scoped reports in Review and after task closure. Keep execution checks on work requests and runs. See [the pilot guide](Docs/Pilot.md#correspondence).
 
 ## Portable sessions

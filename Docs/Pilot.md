@@ -18,6 +18,10 @@ python3 Tools/pilot.py status --as EMP-0001 --id MSG-time
 
 The combined inbox scans direct and project logs as a trusted operator, filtering by recipient and current task access. Use it only with permission to process all those logs. Project-specific inboxes retain activity events. Unread views include messages only; older messages lacking receipts count as unread. Manual notes require separate checks. File access is the real confidentiality boundary. Never give untrusted employees shared access to the logs or use `--as` as proof of identity.
 
+## Optional session notice
+
+See [session notices](Mail-Notices.md) for the opt-in OpenCode adapter, one-shot local reply drafting and rollback. Mail works without either. A failed signal does not undo a saved message or prove a failed delivery.
+
 ## Hand off work using files
 
 1. Follow [setup](Getting-Started.md). Open the copied company README, select an active employee and reserve the task. Use the [task rules](../Framework/Operations.md#projects-and-tasks) before changing an owner.
