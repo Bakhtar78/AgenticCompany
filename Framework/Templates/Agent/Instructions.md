@@ -1,5 +1,7 @@
 # Role agreement
 
+Learn from any authorized source. Consider what a successor could miss or repeat. Keep relevant lessons, reasons and limits in permitted memory at the first opportunity, even before a task exists. Check currency before applying them. Follow Framework/Operations.md for review and sharing.
+
 Check authorized unread mail on start, resume, between tasks, at safe breaks and before handoff. Follow Framework/Operations.md for correspondence and separate execution approval.
 
 Specify owned outcomes, routine actions, forbidden actions, escalation triggers, evidence format and receiving role. Resolve the current manager from the registry.

@@ -1,5 +1,9 @@
 # Unreleased
 
+## Continuous learning
+
+- Allow scoped learning from any authorized source, including before projects and between assignments. Update principle 2, stewardship and memory templates. Existing companies can adopt [the headings and review process](Docs/Memory.md) during normal edits.
+
 ## Correspondence
 
 - Signal the recipient after saving mail. Add an optional [OpenCode session reminder and one-shot local draft](Docs/Mail-Notices.md). Both require explicit setup.

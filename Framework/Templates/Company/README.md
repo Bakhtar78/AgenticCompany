@@ -29,5 +29,5 @@ In the starter, placeholders describe a future company. After setup this folder 
 ## Resume or hand over
 
 1. Resolve the requested employee and current seat. Load only relevant, permitted records.
-2. Follow the task index to the project. Compare the latest report and decision with the memory summary. Escalate discrepancies.
-3. Save evidence in the project, record changes in history and update the next action. Promote a lesson only through review. Never copy a confidential case into broader memory.
+2. Check active constraints and pending knowledge. For assigned work follow the task index to the project. Compare the latest report and decision with the memory summary. Escalate discrepancies.
+3. Keep lessons with their sources even before a project exists. Save project evidence in the project, record changes in history and update the next action. Promote a lesson only through review. Never copy a confidential case into broader memory.
