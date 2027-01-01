@@ -21,3 +21,5 @@ Use a short entry with **claim, scope, source tasks, evidence location, status, 
 ## Recover or correct
 
 Find the project task, original report and decision before relying on the summary. If new evidence reverses the guidance, append a dated correction and replacement link to the relevant history. Restore a previous summary only after checking the original authority and current scope. Preserve the rejected version and its reason. A recipient who lacks source access gets an approved extract or a referral to the custodian.
+
+For session summaries, link the [access snapshot](../Framework/Operations.md#summarizing-and-resuming) at its original scope. Keep temporary tool confirmations out of permanent employee instructions.
