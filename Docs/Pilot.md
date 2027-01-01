@@ -2,6 +2,22 @@
 
 Choose a disposable private copy for a first rehearsal. A person or a file-aware assistant can perform the entire record workflow. Only the optional monitor, local inbox and model invocation use Python. Nothing runs at startup.
 
+## Correspondence
+
+For file-only exchange see the [mailbox guide](../Framework/Templates/Company/Communications/README.md). For optional CLI use, first read the trusted operator limits below. In an existing company, copy just the missing mailbox guide, update ignore rules and keep existing records intact. Runtime storage is created on first direct send. No old events are re-sent. Back up private logs separately; rollback preserves them but older helpers cannot display direct mail.
+
+```sh
+echo 'Can we discuss timing?' | python3 Tools/pilot.py dm --as EMP-0001 --to FOUNDER --id MSG-time
+python3 Tools/pilot.py inbox --as FOUNDER --unread
+python3 Tools/pilot.py ack --as FOUNDER --id MSG-time --delivered
+python3 Tools/pilot.py ack --as FOUNDER --id MSG-time --read
+python3 Tools/pilot.py status --as EMP-0001 --id MSG-time
+```
+
+`queued` means saved. A recipient confirms delivery to their client with `--delivered` and actual reading with `--read`. Listing mail changes neither. An explicit read also confirms receipt. Direct IDs are company-wide; project IDs remain local to each project. For project receipts and status add the project ID after the command. Retry with identical ID and payload after inspecting prior effects.
+
+The combined inbox scans direct and project logs as a trusted operator, filtering by recipient and current task access. Use it only with permission to process all those logs. Project-specific inboxes retain activity events. Unread views include messages only; older messages lacking receipts count as unread. Manual notes require separate checks. File access is the real confidentiality boundary. Never give untrusted employees shared access to the logs or use `--as` as proof of identity.
+
 ## Hand off work using files
 
 1. Follow [setup](Getting-Started.md). Open the copied company README, select an active employee and reserve the task. Use the [task rules](../Framework/Operations.md#projects-and-tasks) before changing an owner.
@@ -23,7 +39,7 @@ printf '%s\n' 'A weighs 422 g. B weighs 471 g. The limit is 450 g. Which exceeds
 python3 Tools/pilot.py inbox PRJ-0001 --as EMP-0002
 ```
 
-Omit `--work` for correspondence. Only the current owner can receive a work request. The sender and recipient must be the founder, project owner, task owner, reviewer or resolved manager. The optional helper requires the exact task fields and reservation format shown in [Workflows](Workflows.md). Delegated children require that example's explicit approval line and history anchor. Review actual authority separately.
+Omit `--work` for reports in any recorded task state, including Review and Completed. The project must still be active and both participants authorized. Only the current owner can receive a work request. Project participants must be the founder, project owner, task owner, reviewer or resolved manager. The helper requires the task fields and reservation format shown in [Workflows](Workflows.md). Execution of delegated children requires that example's explicit approval line and history anchor. Review actual authority separately.
 
 ### 2. Choose a model before inference
 

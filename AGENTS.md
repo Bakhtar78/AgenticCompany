@@ -15,4 +15,6 @@ Use the company README.md as a directory when needed. Read Policies.md, Model-Po
 
 Read the selected employee's four files under Employees/<ID>, necessary enabled skills, scoped unit notes, project brief, task, memory and latest report. Follow Framework/Operations.md for numbering, direct requests, delegation, evidence and handoff. Never run unnumbered work. On resumption check manager notices in relevant project histories. Read Docs/Pilot.md before an explicitly requested local run. A queued request alone never starts a model or grants authority. State what was observed and what remains pending.
 
+Direct correspondence is allowed without a task under [Messages and recovery](Framework/Operations.md#messages-and-recovery). Check addressed unread mail on start, resume and at safe breaks. Keep execution numbered.
+
 Apply [session roles and tool access](Framework/Operations.md#session-roles-and-tool-access) before using tools or requesting help. After compaction or a host change, follow [the recovery rules](Framework/Operations.md#summarizing-and-resuming) before continuing.
