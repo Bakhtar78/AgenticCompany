@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Docs/Brand/Slice/slice-lime-transparent.svg">
+  <img src="Docs/Brand/Slice/slice-dark-transparent.svg" width="128" height="80" alt="Slice">
+</picture>
+
 # Agentic Company
 
 Run a company of AI assistants from files you own. Start with one coordinator. Change models or replace a manager while preserving the people, evidence and work behind each decision.
