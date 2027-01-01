@@ -1,13 +1,17 @@
 # Personal memory
 
-## Lessons and technical experience
+## Active Memory
 
-Record the task ID, observation, evidence and limits of each lesson.
+Keep current commitments, questions, constraints and relevant stated preferences with their sources and limits.
 
-## Founder preferences
+### Pending Knowledge
 
-Keep only explicitly stated preferences relevant to this role.
+Keep permitted observations awaiting a destination or review. Distinguish proposals from approvals. Reconcile when the destination exists.
 
-## Responsibilities and questions
+## Reference Knowledge
 
-Link active work and pending questions. Remove stale pointers after review.
+Summarize useful experience and point to its origin, including a task only when applicable.
+
+## Historical Evidence
+
+Point to scoped evidence, dated corrections and reasons for replacements.
