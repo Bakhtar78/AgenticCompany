@@ -8,6 +8,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 
 from company import ROOT, company_folder, position_chart, read, require
@@ -251,6 +252,22 @@ def accessible(folder, project, message, actor, managers, company):
         return False
 
 
+def signal_mail(folder, actor):
+    # A disposable hint. The fsynced message remains authoritative even if this fails.
+    try:
+        path = inside(folder, f"Communications/Mailboxes/{actor}.signal")
+        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as file:
+            file.write(b"1")
+        try:
+            os.replace(file.name, path)
+        finally:
+            if os.path.exists(file.name):
+                os.unlink(file.name)
+    except (OSError, ValueError):
+        print("Mail saved; signal unavailable. Check inbox on resume.", file=sys.stderr)
+
+
 def receive(args, folder, project, managers, company):
     path = mailbox(folder, project)
     if not path.exists():
@@ -279,6 +296,8 @@ def receive(args, folder, project, managers, company):
                 if args.unread and state == "read":
                     continue
                 result.append(dict(event, project=project.name if project else None, state=state))
+            elif event["kind"] == "reply_draft" and not args.unread:
+                result.append(event)
             elif args.project and not args.unread:
                 result.append(event)
         return result
@@ -303,6 +322,8 @@ def communicate(args):
     if args.action in {"ack", "status"}:
         result = receive(args, folder, project, managers, company)
         require(result, "No accessible message")
+        if args.action == "ack" and args.read:
+            signal_mail(folder, args.actor)
         print(json.dumps(result[0]))
         return 0
     path = mailbox(folder, project)
@@ -337,6 +358,7 @@ def communicate(args):
             record("message", **content)
             if args.work:
                 record("queued", id=args.id, task=args.task, to=[managers[owner]], owner=owner)
+            signal_mail(folder, args.to)
             print("Queued", args.id)
             return 0
 

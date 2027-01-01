@@ -20,4 +20,4 @@
 
 Setup accepts --agent and --role. Never repeat setup to repair an existing company. The checker covers current seat holders, reporting chains and references. Review dates, historical overlaps, authority and task records manually. See [recovery](../Docs/Migration.md).
 
-The optional pilot requires a trusted POSIX operator. Only its run command invokes a local model. Read [the pilot guide](../Docs/Pilot.md) before use. Scheduling and access enforcement belong to the host.
+The optional pilot requires a trusted POSIX operator. Model calls require an explicit `run` or separately authorized [one-shot mail draft](../Docs/Mail-Notices.md). Read [the pilot guide](../Docs/Pilot.md) before use. Scheduling and access enforcement belong to the host.
