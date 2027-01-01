@@ -12,3 +12,4 @@ __pycache__/
 # Optional local runtime events may contain private messages.
 **/Reports/Activity.jsonl
 **/Reports/Health.jsonl
+**/Communications/Mailboxes/

@@ -1,5 +1,9 @@
 # Unreleased
 
+## Correspondence
+
+- Allow direct employee and founder mail, combined inboxes and explicit receipts. Permit scoped reports in Review and after task closure. Keep execution checks on work requests and runs. See [the pilot guide](Docs/Pilot.md#correspondence).
+
 ## Portable sessions
 
 - Define primary and supporting roles, scoped tool checks and recovery after context reduction in the [operating rules](Framework/Operations.md#session-roles-and-tool-access).

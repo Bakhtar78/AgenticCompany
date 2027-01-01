@@ -59,7 +59,7 @@ def ledger(path):
     # A durable start marker blocks replay after interruption or an uncertain response.
     fd = os.open(path, os.O_CREAT | os.O_APPEND | os.O_RDWR | os.O_NOFOLLOW, 0o600)
     with os.fdopen(fd, "a+", encoding="utf-8") as file:
-        fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.flock(file, fcntl.LOCK_EX)
         file.seek(0)
         events = []
         for line in file:
@@ -171,7 +171,7 @@ def task_fields(folder, project, task):
     return fields
 
 
-def scope(folder, project, task, managers):
+def scope(folder, project, task, managers, *, execute=True):
     cfg = read(inside(project, "Config.toml"))
     require(cfg["id"] == project.name and cfg["owner"] in managers
             and cfg["status"] == "active", "Project is not active")
@@ -180,11 +180,15 @@ def scope(folder, project, task, managers):
     owner, reviewer = fields["Owner"], fields["Reviewer"]
     require(owner in managers and (reviewer in managers or reviewer == "FOUNDER")
             and reviewer != owner, "Invalid owner or reviewer")
+    participants = {owner, reviewer, managers[owner], cfg["owner"], "FOUNDER"}
+    if not execute:
+        require(fields["State"] in {"Created", "Assigned", "In Progress", "Review",
+                                    "Completed", "Cancelled"}, "Unknown task state")
+        return fields, participants
     require(fields["State"] in {"Assigned", "In Progress"}, "Task cannot run in this state")
     require(fields["Outcome and acceptance test"].strip().lower() not in {"", "pending"},
             "Missing objective")
     assigned = fields
-    participants = {owner, reviewer, managers[owner], cfg["owner"], "FOUNDER"}
     parent = fields["Parent"]
     while parent != "none":
         previous = task_fields(folder, project, parent)
@@ -224,35 +228,103 @@ def draft(target, fields, message):
                 output_tokens=result.get("eval_count"), finish=result.get("done_reason"))
 
 
+def project_path(folder, name):
+    require(re.fullmatch(r"PRJ-[0-9]{4,}", name), "Invalid project number")
+    project = inside(folder, f"Projects/{name}")
+    require(project.is_dir(), "Unknown project")
+    return project
+
+
+def mailbox(folder, project):
+    if project:
+        return inside(project, "Reports/Activity.jsonl")
+    return inside(folder, "Communications/Mailboxes/Direct.jsonl")
+
+
+def accessible(folder, project, message, actor, managers, company):
+    if not project:
+        return message["company"] == company and actor in [message["sender"], *message["to"]]
+    try:
+        _, readers = scope(folder, project, message["task"], managers, execute=False)
+        return actor in readers
+    except (ValueError, KeyError, OSError):
+        return False
+
+
+def receive(args, folder, project, managers, company):
+    path = mailbox(folder, project)
+    if not path.exists():
+        return []
+    with ledger(path) as (events, record):
+        messages = {e["id"]: e for e in events if e["kind"] == "message"
+                    and accessible(folder, project, e, args.actor, managers, company)}
+        receipts = {e["id"]: e["kind"] for e in events if e["kind"] in {"delivered", "read"}}
+        if args.action != "inbox":
+            msg = messages.get(args.id)
+            require(msg and args.actor in [msg["sender"], *msg["to"]], "No accessible message")
+            state = receipts.get(args.id, "queued")
+            if args.action == "ack":
+                require(args.actor in msg["to"], "Only the recipient can acknowledge")
+                if state == "queued" or (state == "delivered" and args.read):
+                    state = "read" if args.read else "delivered"
+                    record(state, id=args.id, actor=args.actor)
+            return [dict(id=args.id, state=state)]
+        result = []
+        for event in events:
+            key = event["id"]
+            if args.actor not in event.get("to", []) or key not in messages:
+                continue
+            if event["kind"] == "message":
+                state = receipts.get(key, "queued")
+                if args.unread and state == "read":
+                    continue
+                result.append(dict(event, project=project.name if project else None, state=state))
+            elif args.project and not args.unread:
+                result.append(event)
+        return result
+
+
 def communicate(args):
     folder, cfg, managers = organization()
-    require(re.fullmatch(r"PRJ-[0-9]{4,}", args.project), "Invalid project number")
-    project = inside(folder, f"Projects/{args.project}")
-    path = inside(project, "Reports/Activity.jsonl")
+    company = cfg["company"]["id"]
     require(args.actor in managers or args.actor == "FOUNDER", "Inactive actor")
-    require(project.is_dir(), "Unknown project")
+    project = project_path(folder, args.project) if args.project else None
     if args.action == "inbox":
-        if path.exists():
-            with ledger(path) as (events, _):
-                for event in events:
-                    if args.actor in event.get("to", []):
-                        print(json.dumps(event, ensure_ascii=False))
+        sources = [project]
+        if not project:
+            sources.extend(project_path(folder, p.name) for p in sorted(inside(folder, "Projects").iterdir())
+                           if re.fullmatch(r"PRJ-[0-9]{4,}", p.name))
+        for source in sources:
+            for event in receive(args, folder, source, managers, company):
+                print(json.dumps(event, ensure_ascii=False))
         return 0
 
     require(re.fullmatch(MSG, args.id), "Use a stable MSG- identifier")
-    if args.action == "send":
+    if args.action in {"ack", "status"}:
+        result = receive(args, folder, project, managers, company)
+        require(result, "No accessible message")
+        print(json.dumps(result[0]))
+        return 0
+    path = mailbox(folder, project)
+    if args.action in {"send", "dm"}:
+        require(args.to in managers or args.to == "FOUNDER", "Inactive recipient")
         body = sys.stdin.read(4001)
         require(body.strip() and len(body) <= 4000, "Provide 1 to 4000 characters on stdin")
         body = body.strip()
+        if not project:
+            path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     with ledger(path) as (events, record):
         related = [e for e in events if e["id"] == args.id]
-        if args.action == "send":
-            fields, people = scope(folder, project, args.task, managers)
-            owner = fields["Owner"]
-            require({args.actor, args.to} <= people, "Participant outside task scope")
-            require(not args.work or args.to == owner, "Work must go to the current owner")
-            content = dict(id=args.id, task=args.task, sender=args.actor, to=[args.to],
-                           text=body, work=args.work)
+        if args.action in {"send", "dm"}:
+            content = dict(id=args.id, sender=args.actor, to=[args.to], text=body, work=args.work)
+            if project:
+                fields, people = scope(folder, project, args.task, managers, execute=args.work)
+                owner = fields["Owner"]
+                require({args.actor, args.to} <= people, "Participant outside task scope")
+                require(not args.work or args.to == owner, "Work must go to the current owner")
+                content["task"] = args.task
+            else:
+                content["company"] = company
             if args.work:
                 content["brief"] = [fields["Outcome and acceptance test"],
                                     fields["Dependencies and scope limits"]]
@@ -284,12 +356,15 @@ def communicate(args):
         metadata = dict(id=args.id, task=job["task"], owner=args.actor, **target)
         notice = sorted({managers[args.actor], args.actor})
         record("started", **metadata, to=notice)
-        start = time.monotonic()
-        try:
-            output = draft(target, fields, job["text"])
-        except OFFLINE as error:
+    # The durable start marker prevents a second run while mail continues to arrive.
+    start = time.monotonic()
+    try:
+        output = draft(target, fields, job["text"])
+    except OFFLINE as error:
+        with ledger(path) as (_, record):
             record("uncertain", **metadata, to=notice, reason=type(error).__name__)
-            raise ValueError("Check prior effects before issuing another request") from error
+        raise ValueError("Check prior effects before issuing another request") from error
+    with ledger(path) as (_, record):
         record("draft", **metadata, to=sorted({args.actor, fields["Reviewer"]}),
                elapsed_ms=round((time.monotonic() - start) * 1000), **output)
         record("review_needed", **metadata, to=sorted({managers[args.actor], job["sender"]}))
@@ -303,15 +378,24 @@ def main():
     monitor = commands.add_parser("watch", help="Probe coordinator availability without inference")
     monitor.add_argument("--count", type=int, default=1)
     monitor.add_argument("--interval", type=int, default=30)
-    for name in ("send", "inbox", "run"):
+    for name in ("send", "inbox", "run", "dm", "ack", "status"):
         cmd = commands.add_parser(name)
-        cmd.add_argument("project")
+        cmd.set_defaults(project=None, work=False)
+        if name != "dm":
+            cmd.add_argument("project", nargs=None if name in {"send", "run"} else "?")
         cmd.add_argument("--as", dest="actor", required=True)
         if name != "inbox":
             cmd.add_argument("--id", required=True)
+        if name == "inbox":
+            cmd.add_argument("--unread", action="store_true")
+        if name == "ack":
+            receipt = cmd.add_mutually_exclusive_group(required=True)
+            receipt.add_argument("--read", action="store_true")
+            receipt.add_argument("--delivered", action="store_true")
+        if name in {"send", "dm"}:
+            cmd.add_argument("--to", required=True)
         if name == "send":
             cmd.add_argument("task")
-            cmd.add_argument("--to", required=True)
             cmd.add_argument("--work", action="store_true", help="Queue a draft for the task owner")
     args = parser.parse_args()
     try:

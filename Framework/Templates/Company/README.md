@@ -20,6 +20,7 @@ In the starter, placeholders describe a future company. After setup this folder 
 | [Decisions.md](Decisions.md) | Proposals, decisions, authority, scope and superseded decisions. |
 | [History.md](History.md) | Dated company changes, appointments and handoffs. Append corrections with their sources. |
 | [TaskIndex.md](TaskIndex.md) | The coordinator's permanent reservations. Follow a link to the current project task. |
+| [Communications/](Communications/) | Direct correspondence, inbox checks and receipt conventions. |
 | [Projects/](Projects/) | Each project README maps its brief, Config.toml, Tasks.md, MEMORY.md, History.md, Workspace, Deliverables and Reports. Store task evidence here. |
 | [Knowledge/Index.md](Knowledge/Index.md) | Find reviewed practices, sources and review dates. [Company standards](Knowledge/Company-Standards.md) define evidence quality. [Company memory](Knowledge/MEMORY.md) summarizes current lessons. |
 | [Reports/](Reports/) | Organization summaries that reference project evidence. The optional monitor writes Health.jsonl here. Local task messages stay in each project’s Reports/Activity.jsonl. |

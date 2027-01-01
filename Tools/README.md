@@ -11,6 +11,10 @@
 | `python3 Tools/company.py check --example Small-Startup --verify` | Inspect an earlier training case |
 | `python3 Tools/pilot.py watch` | Probe the coordinator's approved local model listing once |
 | `python3 Tools/pilot.py send --help` | Show task-scoped messaging options |
+| `python3 Tools/pilot.py dm --help` | Send direct mail without a project or task |
+| `python3 Tools/pilot.py inbox --as FOUNDER --unread` | List addressed unread mail across authorized logs |
+| `python3 Tools/pilot.py ack --help` · `status --help` | Confirm delivery or reading and inspect receipts |
+| `python3 Tools/test_mail.py` | Run offline messaging regressions |
 | `python3 Tools/pilot.py inbox --help` | Show how to retrieve local messages |
 | `python3 Tools/pilot.py run --help` | Show how to run an explicitly queued draft request |
 
